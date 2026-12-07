@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cold Case Files</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a quiet cold-case archive: the shelf you come back to between games
+   IDEA   a filing drawer of case folders, each with its tab, stamp and progress
+   PICTURE a drawer of manila folders, one folder per case, stamped as you solve them
+   COLOUR white ground, charcoal ink, manila folders, oxblood stamp; night is charcoal
+   TYPE   Libre Franklin 800 display + Libre Franklin text; Courier Prime for file labels
+   LAYOUT laptop: title band, then a grid of folders; phone: one column of folders */
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f5,#121517);--ink:light-dark(#16191c,#e8ebe9);--mute:light-dark(#5d656b,#9aa3a8);--line:light-dark(#d9ddd9,#2b3236);--folder:light-dark(#ecd9a8,#3a3322);--folder2:light-dark(#e2cc93,#2f2a1c);--red:light-dark(#9b1323,#ff7a85);--ok:light-dark(#1f5a3c,#7fd0a5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+.top{background:#141716;color:#f1f3f2;padding:clamp(32px,6vw,64px) max(5vw,16px) clamp(28px,4vw,48px)}
+.top h1{font-size:clamp(36px,6vw,56px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800}
+.top p{margin:10px 0 0;color:#c2cac6;max-width:40rem}
+.tally{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tally span{border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:3px 12px;font-size:14px}
+main{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+.f{position:relative;display:block;text-decoration:none;color:#1d1a12;background:var(--folder);border-radius:0 8px 8px 8px;padding:22px 20px 18px;margin-top:18px;min-height:220px;box-shadow:0 1px 0 rgba(0,0,0,.08),0 8px 18px rgba(0,0,0,.08);transition:transform .15s}
+:root[data-theme=dark] .f,.f{color:light-dark(#1d1a12,#efe6cf)}
+.f::before{content:attr(data-tab);position:absolute;left:0;top:-18px;height:20px;padding:2px 14px 0;background:var(--folder2);border-radius:8px 8px 0 0;font:700 13px "Courier Prime",monospace;color:inherit}
+.f:hover{transform:translateY(-3px)}
+.f:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.f h2{font-size:24px;line-height:1.1;letter-spacing:-.01em;margin:0 0 6px}
+.f .meta{font:14px "Courier Prime",monospace;opacity:.8}
+.f p{margin:10px 0 14px;font-size:15px}
+.prog{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.dots{display:flex;gap:5px}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid currentColor;opacity:.55}
+.dots i.on{background:currentColor;opacity:1}
+.stamp{position:absolute;right:16px;bottom:18px;border:3px double var(--red);color:var(--red);font-weight:800;font-size:15px;letter-spacing:.06em;padding:2px 8px;transform:rotate(-8deg);background:color-mix(in srgb,var(--folder) 80%,transparent)}
+.note{margin-top:34px;color:var(--mute);font-size:14px;max-width:46rem}
+.reset{background:none;border:1.5px solid var(--line);color:var(--ink);border-radius:6px;padding:10px 14px;min-height:44px;font:inherit;cursor:pointer;margin-top:10px}
+.confirm{display:none;gap:10px;margin-top:10px;flex-wrap:wrap}.confirm.on{display:flex}
+.confirm button{border-radius:6px;padding:10px 14px;min-height:44px;font:inherit;cursor:pointer;border:0;background:var(--ink);color:var(--bg)}
+.confirm button+button{background:none;color:var(--ink);border:1.5px solid var(--line)}
+@media(prefers-reduced-motion:reduce){.f{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+<h1>Cold Case Files</h1>
+<p>Five unsolved deaths, three objectives each. Read the evidence, test the old theories, and work out who did it.</p>
+<div class="tally" id="tally"></div>
+</header>
+<main>
+<div class="grid" id="grid"></div>
+<p class="note">Your progress is saved in this browser on this device only. Nothing is sent anywhere. Clearing your browser data, or opening the site on another device, starts every case from the beginning.</p>
+<button class="reset" id="reset">Reset progress on all cases</button>
+<div class="confirm" id="confirm"><button id="yes">Yes, wipe everything</button><button id="no">Cancel</button></div>
+</main>
+<script>
+{
+const CASES = [
+  { href: "cases/birch-lane/The_Birch_Lane_File.pdf", tab: "87-1016-H", title: "The Birch Lane File", meta: "Port Ardell, Ontario · 1987", blurb: "A bookkeeper dead beside a stopped kitchen clock. Printable case files with sealed solutions.", key: null, pdf: true },
+  { href: "cases/teviot/", tab: "94-0226-T", title: "The Teviot Inn", meta: "Lake Teviot, Ontario · 1994", blurb: "A snowstorm, seven people shut in, and one line of boot prints down to the boathouse.", key: "teviot-case-v1" },
+  { href: "cases/closing-night/", tab: "04-1113-PH", title: "Closing Night", meta: "Port Hallam · 2004", blurb: "The director drinks his stage tea in Act 2 and doesn't take a bow.", key: "closing-night-v1" },
+  { href: "cases/westbury-hoard/", tab: "98-0315-W", title: "The Westbury Hoard", meta: "Westbury Museum · 1998", blurb: "A burglary that went wrong, according to an alarm log that printed every move.", key: "westbury-hoard-v1" },
+  { href: "cases/kittiwake-light/", tab: "81-0822-K", title: "The Kittiwake Light", meta: "Port Lorne, Nova Scotia · 1981", blurb: "A lightkeeper drowned on the tidal bar, in water with no salt in it.", key: "kittiwake-light-v1" },
+];
+const read = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function render() {
+  let solved = 0, started = 0;
+  document.getElementById("grid").innerHTML = CASES.map(c => {
+    const s = c.key ? read(c.key) : null;
+    const n = s && Array.isArray(s.solved) ? Math.min(s.solved.length, 3) : 0;
+    const hints = s && Array.isArray(s.hints) ? s.hints.reduce((a, b) => a + (+b || 0), 0) : 0;
+    if (n === 3) solved++; else if (n > 0 || (s && s.seen && s.seen.length)) started++;
+    const status = c.pdf ? "Printable PDF" : n === 3 ? `Solved · ${hints} hint${hints === 1 ? "" : "s"}` : n > 0 ? `Objective ${n + 1} of 3` : (s && s.seen && s.seen.length ? "Started" : "Not started");
+    const dots = c.pdf ? "" : `<span class="dots">${[0, 1, 2].map(i => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</span>`;
+    return `<a class="f" href="${esc(c.href)}" data-tab="${esc(c.tab)}">${n === 3 ? '<span class="stamp">SOLVED</span>' : ""}<h2>${esc(c.title)}</h2><div class="meta">${esc(c.meta)}</div><p>${esc(c.blurb)}</p><div class="prog">${dots}<span>${esc(status)}</span></div></a>`;
+  }).join("");
+  const web = CASES.filter(c => c.key).length;
+  document.getElementById("tally").innerHTML = `<span>${solved} of ${web} solved</span>${started ? `<span>${started} in progress</span>` : ""}`;
+}
+render();
+document.getElementById("reset").onclick = () => document.getElementById("confirm").classList.add("on");
+document.getElementById("no").onclick = () => document.getElementById("confirm").classList.remove("on");
+document.getElementById("yes").onclick = () => { CASES.forEach(c => { if (c.key) try { localStorage.removeItem(c.key); } catch (e) {} }); document.getElementById("confirm").classList.remove("on"); render(); };
+window.addEventListener("pageshow", render);
+}
+</script>
+</body>
+</html>
