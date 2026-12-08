@@ -38,6 +38,14 @@ main{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 60px}
 .dots i{width:14px;height:14px;border-radius:50%;border:2px solid currentColor;opacity:.55}
 .dots i.on{background:currentColor;opacity:1}
 .stamp{position:absolute;right:16px;bottom:18px;border:3px double var(--red);color:var(--red);font-weight:800;font-size:15px;letter-spacing:.06em;padding:2px 8px;transform:rotate(-8deg);background:color-mix(in srgb,var(--folder) 80%,transparent)}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin:0 0 10px}
+.order{margin:0;color:var(--mute);font-size:15px;max-width:38rem}
+.seg{display:flex;flex-wrap:wrap;border:1.5px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{background:none;border:0;color:var(--ink);font:inherit;font-size:15px;padding:10px 12px;flex:1;white-space:nowrap;min-height:44px;cursor:pointer}
+.seg button+button{border-left:1.5px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+.newb{position:absolute;right:14px;top:14px;background:var(--red);color:#fff;font-size:13px;font-weight:700;border-radius:4px;padding:2px 8px}
 .note{margin-top:34px;color:var(--mute);font-size:14px;max-width:46rem}
 .reset{background:none;border:1.5px solid var(--line);color:var(--ink);border-radius:6px;padding:10px 14px;min-height:44px;font:inherit;cursor:pointer;margin-top:10px}
 .confirm{display:none;gap:10px;margin-top:10px;flex-wrap:wrap}.confirm.on{display:flex}
@@ -49,10 +57,12 @@ main{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 60px}
 <body>
 <header class="top">
 <h1>Cold Case Files</h1>
-<p>Five unsolved deaths, three objectives each. Read the evidence, test the old theories, and work out who did it.</p>
+<p>Six unsolved deaths, three objectives each. Read the evidence, test the old theories, and work out who did it.</p>
 <div class="tally" id="tally"></div>
 </header>
 <main>
+<div class="bar"><p class="order" id="order"></p><div class="seg" role="group" aria-label="Sort cases">
+<button data-s="new" aria-pressed="true">Newest first</button><button data-s="old" aria-pressed="false">Oldest first</button><button data-s="year" aria-pressed="false">By year</button></div></div>
 <div class="grid" id="grid"></div>
 <p class="note">Your progress is saved in this browser on this device only. Nothing is sent anywhere. Clearing your browser data, or opening the site on another device, starts every case from the beginning.</p>
 <button class="reset" id="reset">Reset progress on all cases</button>
@@ -61,24 +71,33 @@ main{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 60px}
 <script>
 {
 const CASES = [
-  { href: "cases/birch-lane/The_Birch_Lane_File.pdf", tab: "87-1016-H", title: "The Birch Lane File", meta: "Port Ardell, Ontario · 1987", blurb: "A bookkeeper dead beside a stopped kitchen clock. Printable case files with sealed solutions.", key: null, pdf: true },
-  { href: "cases/teviot/", tab: "94-0226-T", title: "The Teviot Inn", meta: "Lake Teviot, Ontario · 1994", blurb: "A snowstorm, seven people shut in, and one line of boot prints down to the boathouse.", key: "teviot-case-v1" },
-  { href: "cases/closing-night/", tab: "04-1113-PH", title: "Closing Night", meta: "Port Hallam · 2004", blurb: "The director drinks his stage tea in Act 2 and doesn't take a bow.", key: "closing-night-v1" },
-  { href: "cases/westbury-hoard/", tab: "98-0315-W", title: "The Westbury Hoard", meta: "Westbury Museum · 1998", blurb: "A burglary that went wrong, according to an alarm log that printed every move.", key: "westbury-hoard-v1" },
-  { href: "cases/kittiwake-light/", tab: "81-0822-K", title: "The Kittiwake Light", meta: "Port Lorne, Nova Scotia · 1981", blurb: "A lightkeeper drowned on the tidal bar, in water with no salt in it.", key: "kittiwake-light-v1" },
+  { file: 1, year: 1987, href: "cases/birch-lane/The_Birch_Lane_File.pdf", no: "87-1016-H", title: "The Birch Lane File", meta: "Port Ardell, Ontario · 1987", blurb: "A bookkeeper dead beside a stopped kitchen clock. Printable case files with sealed solutions.", key: null, pdf: true },
+  { file: 2, year: 1994, href: "cases/teviot/", no: "94-0226-T", title: "The Teviot Inn", meta: "Lake Teviot, Ontario · 1994", blurb: "A snowstorm, seven people shut in, and one line of boot prints down to the boathouse.", key: "teviot-case-v1" },
+  { file: 3, year: 2004, href: "cases/closing-night/", no: "04-1113-PH", title: "Closing Night", meta: "Port Hallam · 2004", blurb: "The director drinks his stage tea in Act 2 and doesn't take a bow.", key: "closing-night-v1" },
+  { file: 4, year: 1998, href: "cases/westbury-hoard/", no: "98-0315-W", title: "The Westbury Hoard", meta: "Westbury Museum · 1998", blurb: "A burglary that went wrong, according to an alarm log that printed every move.", key: "westbury-hoard-v1" },
+  { file: 5, year: 1981, href: "cases/kittiwake-light/", no: "81-0822-K", title: "The Kittiwake Light", meta: "Port Lorne, Nova Scotia · 1981", blurb: "A lightkeeper drowned on the tidal bar, in water with no salt in it.", key: "kittiwake-light-v1" },
+  { file: 6, year: 1977, href: "cases/night-owl/", no: "77-0205-C", title: "Night Owl", meta: "CJRN 1150, Carrick Falls · 1977", blurb: "A radio station owner shot on the transmitter hill, while the overnight DJ was live on air.", key: "night-owl-v1" },
 ];
 const read = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let sort = "new";
+try { sort = localStorage.getItem("ccf-sort") || "new"; } catch (e) {}
+const LABEL = { new: "Newest file first. Files are numbered in the order the Unit opened them, and Insp. Okafor's briefings follow that order.", old: "Oldest file first: the order the Unit opened them. Insp. Okafor's briefings follow this order.", year: "By the year the death happened, earliest first." };
 function render() {
   let solved = 0, started = 0;
-  document.getElementById("grid").innerHTML = CASES.map(c => {
+  const list = CASES.slice().sort((a, b) => sort === "new" ? b.file - a.file : sort === "old" ? a.file - b.file : a.year - b.year);
+  const newest = Math.max(...CASES.map(c => c.file));
+  document.getElementById("order").textContent = LABEL[sort];
+  document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.s === sort));
+  document.getElementById("grid").innerHTML = list.map(c => {
     const s = c.key ? read(c.key) : null;
     const n = s && Array.isArray(s.solved) ? Math.min(s.solved.length, 3) : 0;
     const hints = s && Array.isArray(s.hints) ? s.hints.reduce((a, b) => a + (+b || 0), 0) : 0;
     if (n === 3) solved++; else if (n > 0 || (s && s.seen && s.seen.length)) started++;
     const status = c.pdf ? "Printable PDF" : n === 3 ? `Solved · ${hints} hint${hints === 1 ? "" : "s"}` : n > 0 ? `Objective ${n + 1} of 3` : (s && s.seen && s.seen.length ? "Started" : "Not started");
     const dots = c.pdf ? "" : `<span class="dots">${[0, 1, 2].map(i => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</span>`;
-    return `<a class="f" href="${esc(c.href)}" data-tab="${esc(c.tab)}">${n === 3 ? '<span class="stamp">SOLVED</span>' : ""}<h2>${esc(c.title)}</h2><div class="meta">${esc(c.meta)}</div><p>${esc(c.blurb)}</p><div class="prog">${dots}<span>${esc(status)}</span></div></a>`;
+    const isNew = c.file === newest && n === 0 && !(s && s.seen && s.seen.length);
+    return `<a class="f" href="${esc(c.href)}" data-tab="FILE ${String(c.file).padStart(2, "0")}">${n === 3 ? '<span class="stamp">SOLVED</span>' : ""}${isNew ? '<span class="newb">New</span>' : ""}<h2>${esc(c.title)}</h2><div class="meta">Case ${esc(c.no)}<br>${esc(c.meta)}</div><p>${esc(c.blurb)}</p><div class="prog">${dots}<span>${esc(status)}</span></div></a>`;
   }).join("");
   const web = CASES.filter(c => c.key).length;
   document.getElementById("tally").innerHTML = `<span>${solved} of ${web} solved</span>${started ? `<span>${started} in progress</span>` : ""}`;
@@ -87,6 +106,7 @@ render();
 document.getElementById("reset").onclick = () => document.getElementById("confirm").classList.add("on");
 document.getElementById("no").onclick = () => document.getElementById("confirm").classList.remove("on");
 document.getElementById("yes").onclick = () => { CASES.forEach(c => { if (c.key) try { localStorage.removeItem(c.key); } catch (e) {} }); document.getElementById("confirm").classList.remove("on"); render(); };
+document.querySelector(".seg").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; sort = b.dataset.s; try { localStorage.setItem("ccf-sort", sort); } catch (e) {} render(); });
 window.addEventListener("pageshow", render);
 }
 </script>
