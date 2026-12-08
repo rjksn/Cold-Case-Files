@@ -4,7 +4,7 @@ Detective games in the style of Unsolved Case Files: six cold cases, each with t
 
 | Case | Folder | Format |
 | --- | --- | --- |
-| The Birch Lane File (1987) | `cases/birch-lane/` | Printable PDF |
+| The Birch Lane File (1987) | `cases/birch-lane/` | Web (+ printable PDF) |
 | The Teviot Inn (1994) | `cases/teviot/` | Web |
 | Closing Night (2004) | `cases/closing-night/` | Web |
 | The Westbury Hoard (1998) | `cases/westbury-hoard/` | Web |

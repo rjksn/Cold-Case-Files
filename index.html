@@ -64,6 +64,7 @@ main{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 60px}
 <div class="bar"><p class="order" id="order"></p><div class="seg" role="group" aria-label="Sort cases">
 <button data-s="new" aria-pressed="true">Newest first</button><button data-s="old" aria-pressed="false">Oldest first</button><button data-s="year" aria-pressed="false">By year</button></div></div>
 <div class="grid" id="grid"></div>
+<p class="note">Prefer paper? The Birch Lane File is also available as a <a href="cases/birch-lane/The_Birch_Lane_File.pdf">printable PDF</a> with sealed solutions.</p>
 <p class="note">Your progress is saved in this browser on this device only. Nothing is sent anywhere. Clearing your browser data, or opening the site on another device, starts every case from the beginning.</p>
 <button class="reset" id="reset">Reset progress on all cases</button>
 <div class="confirm" id="confirm"><button id="yes">Yes, wipe everything</button><button id="no">Cancel</button></div>
@@ -71,7 +72,7 @@ main{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 60px}
 <script>
 {
 const CASES = [
-  { file: 1, year: 1987, href: "cases/birch-lane/The_Birch_Lane_File.pdf", no: "87-1016-H", title: "The Birch Lane File", meta: "Port Ardell, Ontario · 1987", blurb: "A bookkeeper dead beside a stopped kitchen clock. Printable case files with sealed solutions.", key: null, pdf: true },
+  { file: 1, year: 1987, href: "cases/birch-lane/", no: "87-1016-H", title: "The Birch Lane File", meta: "Port Ardell, Ontario · 1987", blurb: "A bookkeeper dead beside a stopped kitchen clock, and a husband the whole town blamed.", key: "birch-lane-v1" },
   { file: 2, year: 1994, href: "cases/teviot/", no: "94-0226-T", title: "The Teviot Inn", meta: "Lake Teviot, Ontario · 1994", blurb: "A snowstorm, seven people shut in, and one line of boot prints down to the boathouse.", key: "teviot-case-v1" },
   { file: 3, year: 2004, href: "cases/closing-night/", no: "04-1113-PH", title: "Closing Night", meta: "Port Hallam · 2004", blurb: "The director drinks his stage tea in Act 2 and doesn't take a bow.", key: "closing-night-v1" },
   { file: 4, year: 1998, href: "cases/westbury-hoard/", no: "98-0315-W", title: "The Westbury Hoard", meta: "Westbury Museum · 1998", blurb: "A burglary that went wrong, according to an alarm log that printed every move.", key: "westbury-hoard-v1" },
