@@ -1,6 +1,6 @@
 # Cold Case Files
 
-Detective games in the style of Unsolved Case Files: seven cold cases, each with three objectives that unlock one after another.
+Detective games in the style of Unsolved Case Files: eight cold cases, each with three objectives that unlock one after another.
 
 | Case | Folder | Format |
 | --- | --- | --- |
@@ -11,6 +11,7 @@ Detective games in the style of Unsolved Case Files: seven cold cases, each with
 | The Kittiwake Light (1981) | `cases/kittiwake-light/` | Web |
 | Night Owl (1977) | `cases/night-owl/` | Web |
 | The Escarpment Road (1968) | `cases/escarpment-road/` | Web |
+| The Night Train (1959) | `cases/night-train/` | Web |
 
 ## How it works
 
