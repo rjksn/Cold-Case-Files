@@ -1,6 +1,6 @@
 # Cold Case Files
 
-Detective games in the style of Unsolved Case Files: six cold cases, each with three objectives that unlock one after another.
+Detective games in the style of Unsolved Case Files: seven cold cases, each with three objectives that unlock one after another.
 
 | Case | Folder | Format |
 | --- | --- | --- |
@@ -10,6 +10,7 @@ Detective games in the style of Unsolved Case Files: six cold cases, each with t
 | The Westbury Hoard (1998) | `cases/westbury-hoard/` | Web |
 | The Kittiwake Light (1981) | `cases/kittiwake-light/` | Web |
 | Night Owl (1977) | `cases/night-owl/` | Web |
+| The Escarpment Road (1968) | `cases/escarpment-road/` | Web |
 
 ## How it works
 

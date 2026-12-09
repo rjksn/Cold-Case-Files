@@ -57,7 +57,7 @@ main{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 60px}
 <body>
 <header class="top">
 <h1>Cold Case Files</h1>
-<p>Six unsolved deaths, three objectives each. Read the evidence, test the old theories, and work out who did it.</p>
+<p>Seven unsolved deaths, three objectives each. Read the evidence, test the old theories, and work out who did it.</p>
 <div class="tally" id="tally"></div>
 </header>
 <main>
@@ -78,6 +78,7 @@ const CASES = [
   { file: 4, year: 1998, href: "cases/westbury-hoard/", no: "98-0315-W", title: "The Westbury Hoard", meta: "Westbury Museum · 1998", blurb: "A burglary that went wrong, according to an alarm log that printed every move.", key: "westbury-hoard-v1" },
   { file: 5, year: 1981, href: "cases/kittiwake-light/", no: "81-0822-K", title: "The Kittiwake Light", meta: "Port Lorne, Nova Scotia · 1981", blurb: "A lightkeeper drowned on the tidal bar, in water with no salt in it.", key: "kittiwake-light-v1" },
   { file: 6, year: 1977, href: "cases/night-owl/", no: "77-0205-C", title: "Night Owl", meta: "CJRN 1150, Carrick Falls · 1977", blurb: "A radio station owner shot on the transmitter hill, while the overnight DJ was live on air.", key: "night-owl-v1" },
+  { file: 7, year: 1968, href: "cases/escarpment-road/", no: "68-0713-A", title: "The Escarpment Road", meta: "Ashgrove, Ontario · 1968", blurb: "A newspaper editor's brakes fail on the steepest hill in the county, two weeks after a brake job.", key: "escarpment-road-v1" },
 ];
 const read = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
