@@ -1,6 +1,6 @@
 # Cold Case Files
 
-Detective games in the style of Unsolved Case Files: eight cold cases, each with three objectives that unlock one after another.
+Detective games in the style of Unsolved Case Files: nine cold cases, each with three objectives that unlock one after another.
 
 | Case | Folder | Format |
 | --- | --- | --- |
@@ -12,6 +12,13 @@ Detective games in the style of Unsolved Case Files: eight cold cases, each with
 | Night Owl (1977) | `cases/night-owl/` | Web |
 | The Escarpment Road (1968) | `cases/escarpment-road/` | Web |
 | The Night Train (1959) | `cases/night-train/` | Web |
+| The Setter (1991) | `cases/the-setter/` | Web |
+
+## Detective's Toolkit
+
+`tools/` is a standalone page with a Caesar shift wheel, mirror alphabet (Atbash), A=1 numbers, a keyword (Vigenère) cipher and a manual anagram board. Every case page links to it: select text in any document and a **Decode** button opens the toolkit in a sheet with that text loaded. Results can be added to the case notes.
+
+To add the toolkit button to a new case page, run `python3 inject_toolkit.py cases/<case>/index.html` (kept outside this repo) or copy the `<!-- ccf-toolkit -->` block from an existing case.
 
 ## How it works
 

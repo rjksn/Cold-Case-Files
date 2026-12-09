@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detective's Toolkit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a detective's pocket kit: hands-on, a little playful, never solves for you
+   IDEA   the brass cipher wheel and letter tiles from an old puzzle box
+   PICTURE the live cipher strip: plain alphabet over the shifted one, the result large beneath
+   COLOUR white ground, charcoal ink, oxblood accent, manila tiles; night is charcoal
+   TYPE   Libre Franklin 800 + Libre Franklin; Courier Prime for letters and codes
+   LAYOUT one column: your text, tool tabs, the working tool; same on phone and in the case sheet */
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f5,#121517);--ink:light-dark(#16191c,#e8ebe9);--mute:light-dark(#5d656b,#9aa3a8);--line:light-dark(#d9ddd9,#2b3236);--card:light-dark(#ffffff,#1b2023);--red:light-dark(#9b1323,#ff7a85);--tile:light-dark(#ecd9a8,#3a3322);--tileink:light-dark(#1d1a12,#efe6cf);--soft:light-dark(#eef1ee,#192024)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:18px max(4vw,14px) 40px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0 0 4px;font-weight:800}
+.sub{color:var(--mute);margin:0 0 14px;font-size:15px}
+.embed h1,.embed .sub{display:none}
+label.l{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
+textarea,input[type=text]{width:100%;font:16px/1.4 "Courier Prime",monospace;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+textarea{min-height:76px;resize:vertical;text-transform:uppercase}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.tabs button{flex:1 1 auto;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:600 15px "Libre Franklin",system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tool{display:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.tool.on{display:block}
+.tool p.how{margin:0 0 12px;color:var(--mute);font-size:14.5px}
+.strip{overflow-x:auto;margin:0 0 12px}
+.strip table{border-collapse:collapse;font:700 15px "Courier Prime",monospace}
+.strip td{width:26px;height:26px;text-align:center;border:1px solid var(--line)}
+.strip tr:first-child td{background:var(--soft)}
+.strip tr:last-child td{color:var(--red)}
+.step{display:flex;align-items:center;gap:12px;margin:0 0 12px;flex-wrap:wrap}
+.step button{min-width:52px;min-height:52px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:800 24px "Libre Franklin",system-ui,sans-serif;cursor:pointer}
+.big{font:800 42px/1 "Libre Franklin",system-ui,sans-serif;min-width:3ch;text-align:center}
+.out{font:700 clamp(18px,4.6vw,24px)/1.45 "Courier Prime",monospace;letter-spacing:.06em;background:var(--soft);border-radius:8px;padding:12px 14px;min-height:56px;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{min-height:44px;padding:8px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px "Libre Franklin",system-ui,sans-serif;cursor:pointer}
+.btn.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg{display:flex;gap:0;border:1.5px solid var(--line);border-radius:8px;overflow:hidden;margin:0 0 12px;width:max-content}
+.seg button{min-height:40px;padding:6px 14px;border:0;background:none;color:var(--ink);font:600 15px "Libre Franklin",system-ui,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;min-height:56px;padding:8px;border:1.5px dashed var(--line);border-radius:8px;margin:0 0 10px}
+.tiles.ans{border-style:solid;background:var(--soft)}
+.t{width:44px;height:48px;border-radius:6px;border:0;background:var(--tile);color:var(--tileink);font:700 24px "Courier Prime",monospace;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.t.gap{background:none;box-shadow:inset 0 -3px 0 var(--mute);width:22px}
+.empty{color:var(--mute);font-size:14px;align-self:center;padding-left:4px}
+.small{font-size:13px;color:var(--mute)}
+.all{margin-top:12px}
+.all summary{cursor:pointer;font-weight:600;min-height:32px}
+.all ol{font:15px/1.6 "Courier Prime",monospace;padding-left:3.2em;margin:8px 0 0;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:no-preference){.t{transition:transform .12s}.t:active{transform:scale(.94)}}
+</style>
+</head>
+<body>
+<main>
+<h1>Detective's Toolkit</h1>
+<p class="sub">Paste or send in a code, then work it yourself. Nothing here solves anything for you.</p>
+<label class="l" for="src">Your text</label>
+<textarea id="src" spellcheck="false" autocapitalize="characters" placeholder="Type or paste a code here, or select text in a case and tap Decode."></textarea>
+<div class="tabs" role="tablist" aria-label="Tools">
+<button role="tab" id="tb-caesar" aria-selected="true" data-t="caesar">Shift</button>
+<button role="tab" id="tb-mirror" aria-selected="false" data-t="mirror">Mirror</button>
+<button role="tab" id="tb-num" aria-selected="false" data-t="num">A=1</button>
+<button role="tab" id="tb-key" aria-selected="false" data-t="key">Keyword</button>
+<button role="tab" id="tb-ana" aria-selected="false" data-t="ana">Anagram</button>
+</div>
+
+<section class="tool on" id="t-caesar" aria-labelledby="tb-caesar">
+<p class="how">Every letter slides the same number of places down the alphabet. Step the wheel until it reads like English.</p>
+<div class="step"><button id="cm" aria-label="Shift back one">&minus;</button><div><div class="big" id="cn">0</div><div class="small" style="text-align:center">shift</div></div><button id="cp" aria-label="Shift forward one">+</button></div>
+<div class="strip" id="cstrip"></div>
+<div class="out" id="cout" aria-live="polite"></div>
+<details class="all"><summary>Show every shift at once</summary><ol id="call" start="0"></ol></details>
+</section>
+
+<section class="tool" id="t-mirror" aria-labelledby="tb-mirror">
+<p class="how">The alphabet stood on its head: A swaps with Z, B with Y, C with X, and so on. The same step codes and decodes.</p>
+<div class="strip" id="mstrip"></div>
+<div class="out" id="mout" aria-live="polite"></div>
+</section>
+
+<section class="tool" id="t-num" aria-labelledby="tb-num">
+<p class="how">A=1, B=2 &hellip; Z=26. Letters become numbers; numbers (separated by spaces, commas or dashes) become letters.</p>
+<div class="strip" id="nstrip"></div>
+<div class="out" id="nout" aria-live="polite"></div>
+</section>
+
+<section class="tool" id="t-key" aria-labelledby="tb-key">
+<p class="how">A keyword cipher (sometimes called "the alphabet cipher"): each letter of the key says how far to shift the next letter of the message. A in the key means no shift, B means 1, and so on.</p>
+<label class="l" for="kw">Keyword</label>
+<input type="text" id="kw" autocapitalize="characters" spellcheck="false" placeholder="e.g. SAPPHO">
+<div class="seg" role="group" aria-label="Direction" style="margin-top:10px"><button id="kdec" aria-pressed="true">Decode</button><button id="kenc" aria-pressed="false">Encode</button></div>
+<div class="out" id="kout" aria-live="polite"></div>
+</section>
+
+<section class="tool" id="t-ana" aria-labelledby="tb-ana">
+<p class="how">Tap a tile to move it into your answer. Tap a tile in your answer to send it back. Shuffle as often as you like.</p>
+<div class="tiles" id="pool" aria-label="Letters to use"></div>
+<div class="tiles ans" id="ans" aria-label="Your answer"></div>
+<div class="row"><button class="btn" id="shuf">Shuffle</button><button class="btn" id="gap">Add a space</button><button class="btn" id="back">Undo last</button><button class="btn" id="clr">Start over</button></div>
+<p class="small" id="left"></p>
+</section>
+
+<div class="row"><button class="btn dark" id="copy">Copy result</button><button class="btn" id="note">Add result to my notes</button><span class="small" id="msg" aria-live="polite"></span></div>
+</main>
+<script>
+{
+const A = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const $ = s => document.querySelector(s);
+const embed = new URLSearchParams(location.search).has("embed");
+if (embed) document.body.classList.add("embed");
+$("#note").style.display = embed ? "" : "none";
+const KEY = "ccf-toolkit";
+let st = { tab: "caesar", shift: 0, key: "", dec: true };
+try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ ...st, text: $("#src").value })); } catch (e) {} };
+const esc = s => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const shiftCh = (c, k) => { const u = c.toUpperCase(), i = A.indexOf(u); return i < 0 ? c : A[(i + k + 2600) % 26]; };
+const caesar = (s, k) => [...s].map(c => shiftCh(c, k)).join("");
+const mirror = s => [...s].map(c => { const i = A.indexOf(c.toUpperCase()); return i < 0 ? c : A[25 - i]; }).join("");
+function nums(s) {
+  if (/\d/.test(s)) return s.split(/([^0-9]+)/).map(p => /^\d+$/.test(p) ? (+p >= 1 && +p <= 26 ? A[+p - 1] : "?") : p.replace(/[-,]/g, "").replace(/\s{2,}/g, " ")).join("");
+  return [...s.toUpperCase()].map(c => { const i = A.indexOf(c); return i < 0 ? (c === " " ? " / " : c) : String(i + 1); }).join(" ").replace(/\s+/g, " ");
+}
+function vig(s, key, dec) {
+  const k = [...key.toUpperCase()].filter(c => A.includes(c)).map(c => A.indexOf(c));
+  if (!k.length) return "";
+  let j = 0;
+  return [...s].map(c => { if (!A.includes(c.toUpperCase())) return c; const r = shiftCh(c, dec ? -k[j % k.length] : k[j % k.length]); j++; return r; }).join("");
+}
+const strip = (top, bot) => `<table><tr>${top.map(c => `<td>${c}</td>`).join("")}</tr><tr>${bot.map(c => `<td>${c}</td>`).join("")}</tr></table>`;
+let result = "";
+function render() {
+  const s = $("#src").value.toUpperCase();
+  $("#cn").textContent = st.shift;
+  $("#cstrip").innerHTML = strip([...A], [...A].map(c => shiftCh(c, st.shift)));
+  $("#call").innerHTML = s.trim() ? Array.from({ length: 26 }, (_, k) => `<li>${esc(caesar(s, k))}</li>`).join("") : "";
+  $("#mstrip").innerHTML = strip([...A], [...A].reverse());
+  $("#nstrip").innerHTML = strip([...A], [...A].map((_, i) => i + 1));
+  const outs = { caesar: caesar(s, st.shift), mirror: mirror(s), num: nums(s), key: vig(s, st.key, st.dec) };
+  $("#cout").textContent = outs.caesar; $("#mout").textContent = outs.mirror; $("#nout").textContent = outs.num;
+  $("#kout").textContent = st.key ? outs.key : "Type a keyword above.";
+  result = st.tab === "ana" ? ansText() : outs[st.tab];
+  save();
+}
+// anagram
+let pool = [], ans = [];
+function loadTiles() { pool = [...$("#src").value.toUpperCase()].filter(c => A.includes(c)); ans = []; drawTiles(); }
+function drawTiles() {
+  $("#pool").innerHTML = pool.length ? pool.map((c, i) => `<button class="t" data-p="${i}" aria-label="Letter ${c}">${c}</button>`).join("") : '<span class="empty">All letters used.</span>';
+  $("#ans").innerHTML = ans.length ? ans.map((c, i) => `<button class="t${c === " " ? " gap" : ""}" data-a="${i}" aria-label="${c === " " ? "space" : "Letter " + c}">${c === " " ? "" : c}</button>`).join("") : '<span class="empty">Your answer builds here.</span>';
+  $("#left").textContent = `${pool.length} letter${pool.length === 1 ? "" : "s"} left`;
+  result = ansText();
+}
+const ansText = () => ans.join("").replace(/\s+/g, " ").trim();
+$("#pool").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (!b) return; ans.push(pool.splice(+b.dataset.p, 1)[0]); drawTiles(); });
+$("#ans").addEventListener("click", e => { const b = e.target.closest("[data-a]"); if (!b) return; const c = ans.splice(+b.dataset.a, 1)[0]; if (c !== " ") pool.push(c); drawTiles(); });
+$("#shuf").onclick = () => { for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; } drawTiles(); };
+$("#gap").onclick = () => { ans.push(" "); drawTiles(); };
+$("#back").onclick = () => { const c = ans.pop(); if (c && c !== " ") pool.push(c); drawTiles(); };
+$("#clr").onclick = () => loadTiles();
+// tabs
+function setTab(t) {
+  st.tab = t;
+  document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.t === t));
+  document.querySelectorAll(".tool").forEach(x => x.classList.toggle("on", x.id === "t-" + t));
+  render();
+}
+document.querySelector(".tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setTab(b.dataset.t); });
+$("#cm").onclick = () => { st.shift = (st.shift + 25) % 26; render(); };
+$("#cp").onclick = () => { st.shift = (st.shift + 1) % 26; render(); };
+$("#kw").addEventListener("input", e => { st.key = e.target.value; render(); });
+$("#kdec").onclick = () => { st.dec = true; $("#kdec").setAttribute("aria-pressed", "true"); $("#kenc").setAttribute("aria-pressed", "false"); render(); };
+$("#kenc").onclick = () => { st.dec = false; $("#kenc").setAttribute("aria-pressed", "true"); $("#kdec").setAttribute("aria-pressed", "false"); render(); };
+$("#src").addEventListener("input", () => { render(); loadTiles(); });
+const flash = t => { $("#msg").textContent = t; setTimeout(() => $("#msg").textContent = "", 1800); };
+$("#copy").onclick = async () => { if (!result) return flash("Nothing to copy yet."); try { await navigator.clipboard.writeText(result); flash("Copied."); } catch (e) { flash("Couldn't copy here: select the result instead."); } };
+$("#note").onclick = () => { if (!result) return flash("Nothing to add yet."); const tool = { caesar: `Shift ${st.shift}`, mirror: "Mirror", num: "A=1", key: `Keyword ${st.key.toUpperCase()}`, ana: "Anagram" }[st.tab]; window.parent.postMessage({ type: "ccf-note", text: `${$("#src").value.trim().toUpperCase()} → ${result}  (${tool})` }, "*"); flash("Added to your notes."); };
+function setText(t) { $("#src").value = String(t || "").toUpperCase(); render(); loadTiles(); }
+window.addEventListener("message", e => { if (e.data && e.data.type === "ccf-text") setText(e.data.text); });
+// start
+let saved = ""; try { saved = (JSON.parse(localStorage.getItem(KEY) || "{}").text) || ""; } catch (e) {}
+$("#kw").value = st.key; if (!st.dec) $("#kenc").click();
+setText(saved || (embed ? "" : "WKH TXLFN EURZQ IRA"));
+setTab(st.tab || "caesar");
+}
+</script>
+</body>
+</html>
