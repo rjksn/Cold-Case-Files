@@ -52,6 +52,25 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px soli
 .t{width:44px;height:48px;border-radius:6px;border:0;background:var(--tile);color:var(--tileink);font:700 24px "Courier Prime",monospace;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.18)}
 .t.gap{background:none;box-shadow:inset 0 -3px 0 var(--mute);width:22px}
 .empty{color:var(--mute);font-size:14px;align-self:center;padding-left:4px}
+.cg{display:flex;flex-wrap:wrap;gap:12px 14px;margin:0 0 14px}
+.w{display:flex;gap:2px}
+.c{display:flex;flex-direction:column;align-items:center;width:30px;border:0;background:none;padding:2px 0;color:var(--ink);cursor:pointer;border-radius:6px}
+.c .p{font:700 22px/1.1 "Courier Prime",monospace;color:var(--red);min-height:25px;border-bottom:2px solid var(--line);width:24px;text-align:center}
+.c .k{font:13px/1.3 "Courier Prime",monospace;color:var(--mute)}
+.c.sel{background:color-mix(in srgb,var(--red) 14%,transparent)}
+.c.clash .p{background:color-mix(in srgb,var(--red) 22%,transparent)}
+.punct{font:700 22px "Courier Prime",monospace;align-self:flex-start;padding-top:2px}
+.pick{background:var(--soft);border-radius:10px;padding:10px;margin:0 0 10px}
+.pick .lab{font-weight:600;font-size:15px;margin:0 0 8px}
+.keys{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.keys button{min-height:44px;border-radius:6px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 18px "Courier Prime",monospace;cursor:pointer;position:relative}
+.keys button.used{opacity:.45}
+.keys button.cur{background:var(--ink);color:var(--bg)}
+.keys button small{position:absolute;right:3px;bottom:1px;font:10px "Courier Prime",monospace;color:var(--mute)}
+.keys button.wide{grid-column:span 2;font:600 14px "Libre Franklin",system-ui,sans-serif}
+.freq{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.freq button{min-width:52px;min-height:44px;border-radius:6px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px "Courier Prime",monospace;cursor:pointer}
+.freq button b{color:var(--red)}
 .small{font-size:13px;color:var(--mute)}
 .all{margin-top:12px}
 .all summary{cursor:pointer;font-weight:600;min-height:32px}
@@ -62,11 +81,12 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px soli
 <body>
 <main>
 <h1>Detective's Toolkit</h1>
-<p class="sub">Paste or send in a code, then work it yourself. Nothing here solves anything for you.</p>
+<p class="sub">Paste or send in a code, then work it yourself. Nothing here solves anything for you. On a phone you can copy text straight out of a photo and paste it here.</p>
 <label class="l" for="src">Your text</label>
 <textarea id="src" spellcheck="false" autocapitalize="characters" placeholder="Type or paste a code here, or select text in a case and tap Decode."></textarea>
 <div class="tabs" role="tablist" aria-label="Tools">
 <button role="tab" id="tb-caesar" aria-selected="true" data-t="caesar">Shift</button>
+<button role="tab" id="tb-crypt" aria-selected="false" data-t="crypt">Cryptogram</button>
 <button role="tab" id="tb-mirror" aria-selected="false" data-t="mirror">Mirror</button>
 <button role="tab" id="tb-num" aria-selected="false" data-t="num">A=1</button>
 <button role="tab" id="tb-key" aria-selected="false" data-t="key">Keyword</button>
@@ -79,6 +99,14 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px soli
 <div class="strip" id="cstrip"></div>
 <div class="out" id="cout" aria-live="polite"></div>
 <details class="all"><summary>Show every shift at once</summary><ol id="call" start="0"></ol></details>
+</section>
+
+<section class="tool" id="t-crypt" aria-labelledby="tb-crypt">
+<p class="how">Each coded letter always stands for the same real letter. Tap a coded letter, then pick what you think it is. Every copy of it changes at once. Start with the most common letters, short words and doubled letters.</p>
+<div class="cg" id="cg" aria-label="Puzzle"></div>
+<div class="pick" id="pick" aria-live="polite"></div>
+<div class="row"><button class="btn" id="cundo">Undo</button><button class="btn" id="creset">Clear all guesses</button></div>
+<details class="all" open><summary>Letter counts</summary><div class="freq" id="freq"></div><p class="small">In ordinary English the most common letters are E T A O I N S H R. A one-letter word is almost always A or I.</p></details>
 </section>
 
 <section class="tool" id="t-mirror" aria-labelledby="tb-mirror">
@@ -148,7 +176,8 @@ function render() {
   const outs = { caesar: caesar(s, st.shift), mirror: mirror(s), num: nums(s), key: vig(s, st.key, st.dec) };
   $("#cout").textContent = outs.caesar; $("#mout").textContent = outs.mirror; $("#nout").textContent = outs.num;
   $("#kout").textContent = st.key ? outs.key : "Type a keyword above.";
-  result = st.tab === "ana" ? ansText() : outs[st.tab];
+  result = st.tab === "ana" ? ansText() : st.tab === "crypt" ? cplain() : outs[st.tab];
+  cdraw();
   save();
 }
 // anagram
@@ -167,6 +196,44 @@ $("#shuf").onclick = () => { for (let i = pool.length - 1; i > 0; i--) { const j
 $("#gap").onclick = () => { ans.push(" "); drawTiles(); };
 $("#back").onclick = () => { const c = ans.pop(); if (c && c !== " ") pool.push(c); drawTiles(); };
 $("#clr").onclick = () => loadTiles();
+// cryptogram
+let cmap = {}, csel = null, chist = [];
+const ckey = () => "ccf-crypt:" + $("#src").value.toUpperCase().replace(/[^A-Z]/g, "").slice(0, 80);
+function cload() { try { cmap = JSON.parse(localStorage.getItem(ckey()) || "{}"); } catch (e) { cmap = {}; } chist = []; csel = null; }
+function csave() { try { localStorage.setItem(ckey(), JSON.stringify(cmap)); } catch (e) {} }
+function cplain() { return [...$("#src").value.toUpperCase()].map(c => A.includes(c) ? (cmap[c] || "_") : c).join(""); }
+function cdraw() {
+  const s = $("#src").value.toUpperCase();
+  const used = {}; Object.entries(cmap).forEach(([k, v]) => { (used[v] = used[v] || []).push(k); });
+  const words = s.split(/(\s+)/).filter(w => w.length && !/^\s+$/.test(w));
+  $("#cg").innerHTML = words.length ? words.map(w => `<span class="w">${[...w].map(ch => A.includes(ch)
+    ? `<button class="c${ch === csel ? " sel" : ""}${cmap[ch] && used[cmap[ch]].length > 1 ? " clash" : ""}" data-c="${ch}" aria-label="Coded ${ch}${cmap[ch] ? ", guessed " + cmap[ch] : ""}"><span class="p">${cmap[ch] || ""}</span><span class="k">${ch}</span></button>`
+    : `<span class="punct">${esc(ch)}</span>`).join("")}</span>`).join("") : '<span class="empty">Type or paste a code above.</span>';
+  if (csel) {
+    $("#pick").innerHTML = `<p class="lab">Coded <b>${csel}</b> stands for&hellip;</p><div class="keys">${[...A].map(L => `<button data-v="${L}" class="${cmap[csel] === L ? "cur" : used[L] ? "used" : ""}" aria-label="${L}">${L}${used[L] && cmap[csel] !== L ? `<small>${used[L].join("")}</small>` : ""}</button>`).join("")}<button data-v="" class="wide">Clear</button></div>`;
+  } else $("#pick").innerHTML = '<p class="lab" style="margin:0">Tap a coded letter in the puzzle or in the counts below.</p>';
+  const cnt = {}; [...s].forEach(c => { if (A.includes(c)) cnt[c] = (cnt[c] || 0) + 1; });
+  $("#freq").innerHTML = Object.entries(cnt).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([k, n]) => `<button data-c="${k}" aria-label="Coded ${k}, ${n} times">${k}&times;${n} <b>${cmap[k] || ""}</b></button>`).join("");
+  if (st.tab === "crypt") result = cplain();
+}
+const cpick = c => { csel = csel === c ? null : c; cdraw(); };
+$("#cg").addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (b) cpick(b.dataset.c); });
+$("#freq").addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (b) cpick(b.dataset.c); });
+$("#pick").addEventListener("click", e => {
+  const b = e.target.closest("[data-v]"); if (!b || !csel) return;
+  chist.push(JSON.stringify(cmap));
+  if (b.dataset.v) cmap[csel] = b.dataset.v; else delete cmap[csel];
+  csave(); cdraw();
+});
+$("#cundo").onclick = () => { if (!chist.length) return; cmap = JSON.parse(chist.pop()); csave(); cdraw(); };
+$("#creset").onclick = () => { chist.push(JSON.stringify(cmap)); cmap = {}; csave(); cdraw(); };
+document.addEventListener("keydown", e => {
+  if (st.tab !== "crypt" || !csel || e.target.matches("textarea,input")) return;
+  const L = e.key.toUpperCase();
+  if (A.includes(L) && L.length === 1) { chist.push(JSON.stringify(cmap)); cmap[csel] = L; csave(); cdraw(); e.preventDefault(); }
+  if (e.key === "Backspace" || e.key === "Delete") { chist.push(JSON.stringify(cmap)); delete cmap[csel]; csave(); cdraw(); e.preventDefault(); }
+  if (e.key === "Escape") { csel = null; cdraw(); }
+});
 // tabs
 function setTab(t) {
   st.tab = t;
@@ -180,11 +247,11 @@ $("#cp").onclick = () => { st.shift = (st.shift + 1) % 26; render(); };
 $("#kw").addEventListener("input", e => { st.key = e.target.value; render(); });
 $("#kdec").onclick = () => { st.dec = true; $("#kdec").setAttribute("aria-pressed", "true"); $("#kenc").setAttribute("aria-pressed", "false"); render(); };
 $("#kenc").onclick = () => { st.dec = false; $("#kenc").setAttribute("aria-pressed", "true"); $("#kdec").setAttribute("aria-pressed", "false"); render(); };
-$("#src").addEventListener("input", () => { render(); loadTiles(); });
+$("#src").addEventListener("input", () => { cload(); render(); loadTiles(); });
 const flash = t => { $("#msg").textContent = t; setTimeout(() => $("#msg").textContent = "", 1800); };
 $("#copy").onclick = async () => { if (!result) return flash("Nothing to copy yet."); try { await navigator.clipboard.writeText(result); flash("Copied."); } catch (e) { flash("Couldn't copy here: select the result instead."); } };
-$("#note").onclick = () => { if (!result) return flash("Nothing to add yet."); const tool = { caesar: `Shift ${st.shift}`, mirror: "Mirror", num: "A=1", key: `Keyword ${st.key.toUpperCase()}`, ana: "Anagram" }[st.tab]; window.parent.postMessage({ type: "ccf-note", text: `${$("#src").value.trim().toUpperCase()} → ${result}  (${tool})` }, "*"); flash("Added to your notes."); };
-function setText(t) { $("#src").value = String(t || "").toUpperCase(); render(); loadTiles(); }
+$("#note").onclick = () => { if (!result) return flash("Nothing to add yet."); const tool = { crypt: "Cryptogram", caesar: `Shift ${st.shift}`, mirror: "Mirror", num: "A=1", key: `Keyword ${st.key.toUpperCase()}`, ana: "Anagram" }[st.tab]; window.parent.postMessage({ type: "ccf-note", text: `${$("#src").value.trim().toUpperCase()} → ${result}  (${tool})` }, "*"); flash("Added to your notes."); };
+function setText(t) { $("#src").value = String(t || "").toUpperCase(); cload(); render(); loadTiles(); }
 window.addEventListener("message", e => { if (e.data && e.data.type === "ccf-text") setText(e.data.text); });
 // start
 let saved = ""; try { saved = (JSON.parse(localStorage.getItem(KEY) || "{}").text) || ""; } catch (e) {}

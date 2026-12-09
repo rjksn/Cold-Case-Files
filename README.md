@@ -16,7 +16,7 @@ Detective games in the style of Unsolved Case Files: nine cold cases, each with 
 
 ## Detective's Toolkit
 
-`tools/` is a standalone page with a Caesar shift wheel, mirror alphabet (Atbash), A=1 numbers, a keyword (Vigenère) cipher and a manual anagram board. Every case page links to it: select text in any document and a **Decode** button opens the toolkit in a sheet with that text loaded. Results can be added to the case notes.
+`tools/` is a standalone page with a cryptogram solver (manual letter-for-letter substitution with counts), a Caesar shift wheel, mirror alphabet (Atbash), A=1 numbers, a keyword (Vigenère) cipher and a manual anagram board. Every case page links to it: select text in any document and a **Decode** button opens the toolkit in a sheet with that text loaded. Results can be added to the case notes.
 
 To add the toolkit button to a new case page, run `python3 inject_toolkit.py cases/<case>/index.html` (kept outside this repo) or copy the `<!-- ccf-toolkit -->` block from an existing case.
 
