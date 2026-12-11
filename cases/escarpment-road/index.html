@@ -349,8 +349,9 @@ function scene() {
 }
 async function start() {
   scene();
+  if (S.kept && S.kept.length > S.solved.length) { S.solved = S.kept; delete S.kept; }
   for (let i = 0; i < S.solved.length; i++) {
-    try { await unlock(i, S.solved[i]); } catch (e) { S.solved = S.solved.slice(0, i); save(); break; }
+    try { await unlock(i, S.solved[i]); } catch (e) { S.kept = S.kept || S.solved; S.solved = S.solved.slice(0, i); save(); break; }
   }
   $("#notes").value = S.notes || "";
   renderEvidence(); renderCase();
