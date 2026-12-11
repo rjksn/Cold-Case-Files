@@ -58,7 +58,7 @@ main{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 60px}
 <body>
 <header class="top">
 <h1>Cold Case Files</h1>
-<p>Ten unsolved deaths, three objectives each. Read the evidence, test the old theories, and work out who did it.</p>
+<p>Eleven unsolved deaths, three objectives each. Read the evidence, test the old theories, and work out who did it.</p>
 <div class="tally" id="tally"></div>
 <p style="margin-top:14px"><a href="tools/" style="color:#f1f3f2;font-weight:600">Open the Detective's Toolkit</a> <span style="color:#c2cac6">: cipher wheel, mirror alphabet, A=1, keyword cipher and an anagram board.</span></p>
 </header>
@@ -84,6 +84,7 @@ const CASES = [
   { file: 8, year: 1959, href: "cases/night-train/", no: "59-1107-S", title: "The Night Train", meta: "Train 14, Toronto to Montreal · 1959", blurb: "A diamond dealer dies in his sleeping-car berth. Natural causes, nothing stolen. So why are seven of his stones glass?", key: "night-train-v1" },
   { file: 9, year: 1991, href: "cases/the-setter/", no: "91-1116-Q", title: "The Setter", meta: "Cataraqui University · 1991", blurb: "A crossword setter dies in his garage beside a plain typed note. He hid messages for a living.", key: "the-setter-v1" },
   { file: 10, year: 1985, href: "cases/fiddlers-rapids/", no: "85-0720-L", title: "Fiddler's Rapids", meta: "Loon Lake, Sable Lakes Park · 1985", blurb: "A reunion canoe trip, a $50 dare, and a man found drowned below rapids nobody runs.", key: "fiddlers-rapids-v1" },
+  { file: 11, year: 1989, href: "cases/hymn-board/", no: "89-0317-H", title: "The Hymn Board", meta: "St. Columba's Church, Ashby Mills · 1989", blurb: "An organist falls down the loft stairs after Friday practice. But Sunday's hymns never went up on the board.", key: "hymn-board-v1" },
 ];
 const read = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
