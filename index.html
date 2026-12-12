@@ -52,13 +52,17 @@ main{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 60px}
 .confirm{display:none;gap:10px;margin-top:10px;flex-wrap:wrap}.confirm.on{display:flex}
 .confirm button{border-radius:6px;padding:10px 14px;min-height:44px;font:inherit;cursor:pointer;border:0;background:var(--ink);color:var(--bg)}
 .confirm button+button{background:none;color:var(--ink);border:1.5px solid var(--line)}
+.f.wk{background:#1f2a44;color:#f3ead2;box-shadow:0 0 0 2px #c9a24a inset,0 10px 22px rgba(0,0,0,.18)}
+.f.wk::before{background:#c9a24a;color:#1f2a44}
+.wkb{display:inline-block;background:#c9a24a;color:#1f2a44;font:800 12px "Libre Franklin",sans-serif;letter-spacing:.08em;text-transform:uppercase;border-radius:4px;padding:3px 8px;margin-bottom:10px}
+.f.wk .stamp{background:transparent;color:#ffb3a6;border-color:#ffb3a6}
 @media(prefers-reduced-motion:reduce){.f{transition:none}}
 </style>
 </head>
 <body>
 <header class="top">
 <h1>Cold Case Files</h1>
-<p>Eleven unsolved deaths, three objectives each. Read the evidence, test the old theories, and work out who did it.</p>
+<p>Eleven unsolved deaths with three objectives each, plus a five-round Weekend Challenge. Read the evidence, test the old theories, and work out who did it.</p>
 <div class="tally" id="tally"></div>
 <p style="margin-top:14px"><a href="tools/" style="color:#f1f3f2;font-weight:600">Open the Detective's Toolkit</a> <span style="color:#c2cac6">: cipher wheel, mirror alphabet, A=1, keyword cipher and an anagram board.</span></p>
 </header>
@@ -85,6 +89,7 @@ const CASES = [
   { file: 9, year: 1991, href: "cases/the-setter/", no: "91-1116-Q", title: "The Setter", meta: "Cataraqui University · 1991", blurb: "A crossword setter dies in his garage beside a plain typed note. He hid messages for a living.", key: "the-setter-v1" },
   { file: 10, year: 1985, href: "cases/fiddlers-rapids/", no: "85-0720-L", title: "Fiddler's Rapids", meta: "Loon Lake, Sable Lakes Park · 1985", blurb: "A reunion canoe trip, a $50 dare, and a man found drowned below rapids nobody runs.", key: "fiddlers-rapids-v1" },
   { file: 11, year: 1989, href: "cases/hymn-board/", no: "89-0317-H", title: "The Hymn Board", meta: "St. Columba's Church, Ashby Mills · 1989", blurb: "An organist falls down the loft stairs after Friday practice. But Sunday's hymns never went up on the board.", key: "hymn-board-v1" },
+  { file: 12, wk: 1, rounds: 5, year: 1992, href: "cases/bay-hotel/", no: "92-0209-W", title: "The Bay Hotel", meta: "Kestrel Bay Winter Carnival · 1992 · harder, five rounds", blurb: "The morning after the Carnival dance, the hotel owner is found in his own walk-in freezer. Five envelopes, eleven people, more lies than one killer needs.", key: "bay-hotel-v1" },
 ];
 const read = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -99,13 +104,14 @@ function render() {
   document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.s === sort));
   document.getElementById("grid").innerHTML = list.map(c => {
     const s = c.key ? read(c.key) : null;
-    const n = s && Array.isArray(s.solved) ? Math.min(s.solved.length, 3) : 0;
+    const R = c.rounds || 3;
+    const n = s && Array.isArray(s.solved) ? Math.min(s.solved.length, R) : 0;
     const hints = s && Array.isArray(s.hints) ? s.hints.reduce((a, b) => a + (+b || 0), 0) : 0;
-    if (n === 3) solved++; else if (n > 0 || (s && s.seen && s.seen.length)) started++;
-    const status = c.pdf ? "Printable PDF" : n === 3 ? `Solved · ${hints} hint${hints === 1 ? "" : "s"}` : n > 0 ? `Objective ${n + 1} of 3` : (s && s.seen && s.seen.length ? "Started" : "Not started");
-    const dots = c.pdf ? "" : `<span class="dots">${[0, 1, 2].map(i => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</span>`;
+    if (n === R) solved++; else if (n > 0 || (s && s.seen && s.seen.length)) started++;
+    const status = c.pdf ? "Printable PDF" : n === R ? `Solved · ${hints} hint${hints === 1 ? "" : "s"}` : n > 0 ? `Objective ${n + 1} of ${R}` : (s && s.seen && s.seen.length ? "Started" : "Not started");
+    const dots = c.pdf ? "" : `<span class="dots">${Array.from({ length: R }, (_, i) => i).map(i => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</span>`;
     const isNew = c.file === newest && n === 0 && !(s && s.seen && s.seen.length);
-    return `<a class="f" href="${esc(c.href)}" data-tab="FILE ${String(c.file).padStart(2, "0")}">${n === 3 ? '<span class="stamp">SOLVED</span>' : ""}${isNew ? '<span class="newb">New</span>' : ""}<h2>${esc(c.title)}</h2><div class="meta">Case ${esc(c.no)}<br>${esc(c.meta)}</div><p>${esc(c.blurb)}</p><div class="prog">${dots}<span>${esc(status)}</span></div></a>`;
+    return `<a class="f${c.wk ? " wk" : ""}" href="${esc(c.href)}" data-tab="${c.wk ? "WEEKEND " + String(c.wk).padStart(2, "0") : "FILE " + String(c.file).padStart(2, "0")}">${n === R ? '<span class="stamp">SOLVED</span>' : ""}${isNew ? '<span class="newb">New</span>' : ""}${c.wk ? '<span class="wkb">Weekend Challenge</span>' : ""}<h2>${esc(c.title)}</h2><div class="meta">Case ${esc(c.no)}<br>${esc(c.meta)}</div><p>${esc(c.blurb)}</p><div class="prog">${dots}<span>${esc(status)}</span></div></a>`;
   }).join("");
   const web = CASES.filter(c => c.key).length;
   document.getElementById("tally").innerHTML = `<span>${solved} of ${web} solved</span>${started ? `<span>${started} in progress</span>` : ""}`;
