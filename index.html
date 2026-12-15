@@ -62,7 +62,7 @@ main{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 60px}
 <body>
 <header class="top">
 <h1>Cold Case Files</h1>
-<p>Eleven unsolved deaths with three objectives each, plus a five-round Weekend Challenge. Read the evidence, test the old theories, and work out who did it.</p>
+<p>Twelve unsolved deaths with three objectives each, plus a five-round Weekend Challenge. Read the evidence, test the old theories, and work out who did it.</p>
 <div class="tally" id="tally"></div>
 <p style="margin-top:14px"><a href="tools/" style="color:#f1f3f2;font-weight:600">Open the Detective's Toolkit</a> <span style="color:#c2cac6">: cipher wheel, mirror alphabet, A=1, keyword cipher and an anagram board.</span></p>
 </header>
@@ -90,6 +90,7 @@ const CASES = [
   { file: 10, year: 1985, href: "cases/fiddlers-rapids/", no: "85-0720-L", title: "Fiddler's Rapids", meta: "Loon Lake, Sable Lakes Park · 1985", blurb: "A reunion canoe trip, a $50 dare, and a man found drowned below rapids nobody runs.", key: "fiddlers-rapids-v1" },
   { file: 11, year: 1989, href: "cases/hymn-board/", no: "89-0317-H", title: "The Hymn Board", meta: "St. Columba's Church, Ashby Mills · 1989", blurb: "An organist falls down the loft stairs after Friday practice. But Sunday's hymns never went up on the board.", key: "hymn-board-v1" },
   { file: 12, wk: 1, rounds: 5, year: 1992, href: "cases/bay-hotel/", no: "92-0209-W", title: "The Bay Hotel", meta: "Kestrel Bay Winter Carnival · 1992 · harder, five rounds", blurb: "The morning after the Carnival dance, the hotel owner is found in his own walk-in freezer. Five envelopes, eleven people, more lies than one killer needs.", key: "bay-hotel-v1" },
+  { file: 13, tab: 12, year: 1994, href: "cases/stats-lady/", no: "94-0319-S", title: "The Stats Lady", meta: "41 Pine Street, Hollis Falls · 1994", blurb: "The junior team's statistician dies in a fire after a playoff game. A smoker's accident, everyone said.", key: "stats-lady-v1" },
 ];
 const read = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -111,7 +112,7 @@ function render() {
     const status = c.pdf ? "Printable PDF" : n === R ? `Solved · ${hints} hint${hints === 1 ? "" : "s"}` : n > 0 ? `Objective ${n + 1} of ${R}` : (s && s.seen && s.seen.length ? "Started" : "Not started");
     const dots = c.pdf ? "" : `<span class="dots">${Array.from({ length: R }, (_, i) => i).map(i => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</span>`;
     const isNew = c.file === newest && n === 0 && !(s && s.seen && s.seen.length);
-    return `<a class="f${c.wk ? " wk" : ""}" href="${esc(c.href)}" data-tab="${c.wk ? "WEEKEND " + String(c.wk).padStart(2, "0") : "FILE " + String(c.file).padStart(2, "0")}">${n === R ? '<span class="stamp">SOLVED</span>' : ""}${isNew ? '<span class="newb">New</span>' : ""}${c.wk ? '<span class="wkb">Weekend Challenge</span>' : ""}<h2>${esc(c.title)}</h2><div class="meta">Case ${esc(c.no)}<br>${esc(c.meta)}</div><p>${esc(c.blurb)}</p><div class="prog">${dots}<span>${esc(status)}</span></div></a>`;
+    return `<a class="f${c.wk ? " wk" : ""}" href="${esc(c.href)}" data-tab="${c.wk ? "WEEKEND " + String(c.wk).padStart(2, "0") : "FILE " + String(c.tab || c.file).padStart(2, "0")}">${n === R ? '<span class="stamp">SOLVED</span>' : ""}${isNew ? '<span class="newb">New</span>' : ""}${c.wk ? '<span class="wkb">Weekend Challenge</span>' : ""}<h2>${esc(c.title)}</h2><div class="meta">Case ${esc(c.no)}<br>${esc(c.meta)}</div><p>${esc(c.blurb)}</p><div class="prog">${dots}<span>${esc(status)}</span></div></a>`;
   }).join("");
   const web = CASES.filter(c => c.key).length;
   document.getElementById("tally").innerHTML = `<span>${solved} of ${web} solved</span>${started ? `<span>${started} in progress</span>` : ""}`;
