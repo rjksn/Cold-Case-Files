@@ -21,6 +21,8 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",syste
 button,input,select{font:inherit}
 h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0}
 .scene{position:relative;height:clamp(240px,40vh,400px);background:#26304f;overflow:hidden}
+.scene::after{content:"";position:absolute;left:0;right:0;top:0;height:62%;background:linear-gradient(90deg,rgba(8,12,22,.72) 0,rgba(8,12,22,.4) 45%,rgba(8,12,22,0) 75%);-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent);pointer-events:none}
+.title{z-index:2;text-shadow:0 1px 10px rgba(0,0,0,.6)}
 .scene svg{position:absolute;inset:0;width:100%;height:100%}
 .title{position:absolute;left:max(5vw,16px);top:clamp(18px,4vh,40px);color:#f3f5f4;max-width:min(30rem,62%)}
 .title h1{font-weight:800;font-size:clamp(32px,5.4vw,52px);text-wrap:balance}
@@ -158,7 +160,7 @@ table.ledger.greenbar tr:nth-child(4n+1) td,table.ledger.greenbar tr:nth-child(4
 <g fill="#f6d68f"><rect x="30" y="120" width="70" height="56"/><rect x="320" y="120" width="70" height="56"/></g>
 <rect x="180" y="110" width="60" height="90" fill="#1c1410"/><rect x="186" y="116" width="48" height="40" fill="#f2c870" opacity=".7"/>
 </g>
-<path id="bunt" d="M660 120 Q870 168 1080 120" fill="none" stroke="#222" stroke-width="1.5"/>
+<path id="bunt" d="M760 150 Q920 190 1080 150" fill="none" stroke="#222" stroke-width="1.5"/>
 <g id="bulbs"></g>
 <circle cx="1140" cy="190" r="80" fill="url(#bgl)"/><rect x="1137" y="186" width="6" height="140" fill="#10141d"/><rect x="1128" y="180" width="24" height="10" fill="#ffe2a0"/>
 <g transform="translate(560 300)"><path d="M0 20 L110 20 L130 4 L60 0 L40 -16 L10 -16Z" fill="#c7d4e6"/><rect x="58" y="-24" width="8" height="20" fill="#1d2433"/><path d="M-10 26 H120" stroke="#1d2433" stroke-width="4"/></g>
@@ -356,7 +358,7 @@ function scene() {
   let s = 41, rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
   $("#stars").innerHTML = Array.from({ length: 80 }, () => `<circle cx="${(rnd() * 1200).toFixed(0)}" cy="${(rnd() * 220).toFixed(0)}" r="${(0.6 + rnd() * 1.2).toFixed(1)}" opacity="${(0.3 + rnd() * 0.6).toFixed(2)}"/>`).join("");
   const cols = ["#ff5a5a", "#ffd34a", "#5ad1ff", "#7dff8a"];
-  $("#bulbs").innerHTML = Array.from({ length: 19 }, (_, i) => { const u = (i + 1) / 20, x = 660 + 420 * u, y = (1 - u) * (1 - u) * 120 + 2 * (1 - u) * u * 168 + u * u * 120; return `<circle cx="${x.toFixed(0)}" cy="${(y + 4).toFixed(0)}" r="4" fill="${cols[i % 4]}"/>`; }).join("");
+  $("#bulbs").innerHTML = Array.from({ length: 19 }, (_, i) => { const u = (i + 1) / 20, x = 760 + 320 * u, y = (1 - u) * (1 - u) * 150 + 2 * (1 - u) * u * 190 + u * u * 150; return `<circle cx="${x.toFixed(0)}" cy="${(y + 4).toFixed(0)}" r="4" fill="${cols[i % 4]}"/>`; }).join("");
 }
 async function start() {
   scene();
