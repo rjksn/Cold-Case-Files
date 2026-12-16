@@ -1,0 +1,70 @@
+# Header image prompts
+
+A test set of prompts: one header scene for each case. Each image replaces the hand-drawn scene at the top of a case page.
+
+## How to use
+
+- **Size:** wide, about 2.9:1. Generate at 1536 × 528 (or the nearest your model allows, such as 1536 × 640) and crop.
+- **Keep the left 45% dark and plain.** The case title sits there. The subject goes in the right half.
+- **Phones show only the right third** of the image, under the title. Keep the main subject in the right third and in the lower half, so it still reads behind the text.
+- **Save as** `images/headers/<slug>.webp` (or .jpg), under about 200 KB. The slug is the folder name under `cases/`, and it's listed with each prompt below.
+- **Clue images:** leave the exhibits as drawings. They carry exact numbers, times and labels, and image models garble those.
+
+## Shared style (add to every prompt)
+
+> 35mm film photograph, 1980s–90s, rural Ontario, night, shot from a distance, moody, muted colours, natural film grain, slight halation around lights, no people, no readable text, no logos, wide composition with the subject on the right and dark empty sky on the left
+
+**Negative prompt** (if your model takes one): `text, letters, words, signage text, logo, watermark, people, faces, cartoon, illustration, oversaturated, HDR, modern cars`
+
+The headers show only places. Nothing in them should hint at who did it.
+
+---
+
+### 01 · The Teviot Inn · `teviot`
+A remote two-storey country inn in deep winter, snow-covered roof, a few warm-lit windows, a long snowy slope behind it, fresh untouched snow in front, clear starry sky.
+
+### 02 · Closing Night · `closing-night`
+A small-town brick theatre at night after a show, its marquee lit but blank, wet pavement reflecting the lights, a stage door down the side alley with a single bulb.
+
+### 03 · The Westbury Hoard · `westbury-hoard`
+A small stone town museum at night, a single lit window at the back, a gravel lane behind it, an old-fashioned alarm bell box on the wall, late autumn.
+
+### 04 · The Kittiwake Light · `kittiwake-light`
+A white wooden lighthouse on a rocky point in a Maritime fishing village at night, the beam sweeping over dark water, fishing sheds and a wharf in the foreground, low tide.
+
+### 05 · Night Owl · `night-owl`
+A small-town radio station on a hill in a snowstorm at night, a single tall transmitter mast with red lights, one lit studio window, a small shack at the base of the mast.
+
+### 06 · The Birch Lane File · `birch-lane`
+A modest 1980s bungalow on a quiet street at night, porch light on, a kitchen window glowing, birch trees, a station wagon in the driveway, early winter.
+
+### 07 · The Escarpment Road · `escarpment-road`
+A winding road down a limestone escarpment at dusk, guardrails, a small-town hall with a parking lot at the top, long shadows, late autumn.
+
+### 08 · The Night Train · `night-train`
+A 1980s passenger train with stainless steel sleeping cars stopped at a small rural station at night in winter, warm windows, steam and snow, a single platform lamp.
+
+### 09 · The Setter · `the-setter`
+An old stone university building at night, ivy, one lit office window high up, a quiet quad with bare trees, early spring.
+
+### 10 · Fiddler's Rapids · `fiddlers-rapids`
+A northern Ontario lake at dusk in summer, pine trees, two canoes pulled up on a granite shore, a campfire glow at a campsite, white rapids visible far down the river.
+
+### 11 · The Hymn Board · `hymn-board`
+A small stone Presbyterian church in a village at night, a round lit window over the front doors, a town hall clock tower behind, slushy March street, one streetlamp.
+
+### 12 · The Stats Lady · `stats-lady`
+A small-town hockey arena at night with a curved roof, a lit entrance, a snowy parking lot with a few pickups, and far off across town a faint orange glow and smoke in the sky.
+
+### 13 · The Last Reel · `last-reel`
+A 1980s rural drive-in theatre at night in summer, a huge white screen lit by a projector beam from a small booth, silhouettes of parked cars, speaker posts, stars.
+
+### 14 · Jackpot Night · `jackpot-night`
+A small brick parish hall beside a church at night in November, arched windows glowing yellow, a gravel parking lot with old cars, a plain sandwich-board sign out front (no text).
+
+### Weekend 01 · The Bay Hotel · `bay-hotel`
+A two-storey brick small-town hotel on a snowy main street at night during a winter carnival, strings of coloured lights, a snowmobile parked outside, an ice sculpture, a lit bar window.
+
+---
+
+When you have a few, push them to `images/headers/` or send them to Claude. Each page will show the photo if there is one and fall back to the drawing if not.
