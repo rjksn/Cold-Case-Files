@@ -327,7 +327,7 @@ function openDoc(id) {
 }
 function show() {
   const d = order[idx];
-  $("#rdt").textContent = `Exhibit ${d.id} · ${d.title}`;
+  $("#rdt").innerHTML = `Exhibit ${d.id} · ${d.title}`;
   const b = $("#rdb"); b.className = "paper " + d.cls; b.innerHTML = d.html;
   $("#rd").scrollTop = 0;
   if (!S.seen.includes(d.id)) { S.seen.push(d.id); save(); renderEvidence(); }
