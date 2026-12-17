@@ -83,13 +83,33 @@ When you have a few, push them to `images/headers/` or send them to Claude. Each
 
 # Exhibit photos (optional)
 
+None of these prompts give anything away: they describe places, not what happened there. Each one notes which envelope it appears in, so nothing shows up before its round.
+
 These sit inside an exhibit, above its caption. They're for atmosphere only: the caption always carries anything a clue needs, so a case works the same without them. Use the same shared style, but they can be daytime and don't need the dark left side. Aim for about 1200 × 800.
 
 Save as `images/cases/<slug>/<name>.webp` (or .jpg), under about 150 KB.
 
 ### Lock Thirty-Two · `lock-thirty-two`
-- `boathouse`: An old wooden boathouse on a quiet river from the water, its water doors open, a small 1970s wooden runabout inside, overcast after rain, 1993 police photo look.
-- `dock`: An old wooden cottage dock and boathouse across a narrow river, seen from the opposite bank, summer, pine trees, slightly hazy.
+- `boathouse` (exhibit 1-08, Envelope 1): An old wooden boathouse on a quiet river from the water, its water doors open, a small 1970s wooden runabout inside, overcast after rain, 1993 police photo look.
+- `dock` (exhibit 2-08, Envelope 2): An old wooden cottage dock and boathouse across a narrow river, seen from the opposite bank, summer, pine trees, slightly hazy.
 
 ### Seventy-Three · `seventy-three`
-- `shack`: Inside a small farm radio shack at night, 1990s amateur radio transceivers on a desk, a paper log book open under a desk lamp, a map of the world on the wall, flash photo look. No readable text.
+- `shack` (exhibit 1-04, Envelope 1): Inside a small farm radio shack at night, 1990s amateur radio transceivers on a desk, a paper log book open under a desk lamp, a map of the world on the wall, flash photo look. No readable text.
+
+
+---
+
+# Choosing which image to keep
+
+When there are several takes, keep the one that passes the most of these, in this order:
+
+1. **No readable text, logos or people.** Any lettering, even garbled, is a fail. So is a face or a figure.
+2. **Right era.** Nothing newer than the case year: no modern cars, LED lights, satellite dishes, solar panels or phones.
+3. **Matches the prompt.** The key things named in the prompt are there (for example the tower, the lock gates, the lit window).
+4. **Header framing.** The subject is in the right third and lower half, and the left 45% is dark and plain enough for white title text. If it's mirrored, flip it rather than discard it.
+5. **Phone crop.** Cropped to the right third at about 1:1, it still reads as the place.
+6. **Mood.** Night or dusk, muted, film grain, quiet. Not glossy or dramatic.
+
+Exhibit photos skip rule 4; for them, check that nothing in the picture could be mistaken for a clue (no visible numbers, clocks, names or documents).
+
+Save the keeper as `.webp`, under about 200 KB for headers and 150 KB for exhibit photos.
