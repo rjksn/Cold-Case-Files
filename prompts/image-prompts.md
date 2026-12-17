@@ -12,7 +12,7 @@ A test set of prompts: one header scene for each case. Each image replaces the h
 
 ## Shared style (add to every prompt)
 
-> 35mm film photograph, 1980s–90s, rural Ontario, night, shot from a distance, moody, muted colours, natural film grain, slight halation around lights, no people, no readable text, no logos, wide composition with the subject on the right and dark empty sky on the left
+> 35mm film photograph, 1980s–90s, rural Ontario, night, shot from a distance, moody, muted colours, natural film grain, slight halation around lights, no people, no readable text, no logos, wide composition, subject in the right third of the frame, left 45% dark empty night sky
 
 **Negative prompt** (if your model takes one): `text, letters, words, signage text, logo, watermark, people, faces, cartoon, illustration, oversaturated, HDR, modern cars`
 
@@ -61,6 +61,9 @@ A 1980s rural drive-in theatre at night in summer, a huge white screen lit by a 
 
 ### 14 · Jackpot Night · `jackpot-night`
 A small brick parish hall beside a church at night in November, arched windows glowing yellow, a gravel parking lot with old cars, a plain sandwich-board sign out front (no text).
+
+### 15 · The Spring Bonspiel · `spring-bonspiel`
+A long, low 1980s curling club building beside a frozen lake at night in March, one lit lounge window, a single car in a snowy lot, a pickup truck by a back door, bare trees.
 
 ### Weekend 01 · The Bay Hotel · `bay-hotel`
 A two-storey brick small-town hotel on a snowy main street at night during a winter carnival, strings of coloured lights, a snowmobile parked outside, an ice sculpture, a lit bar window.

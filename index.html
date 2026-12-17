@@ -62,7 +62,7 @@ main{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 60px}
 <body>
 <header class="top">
 <h1>Cold Case Files</h1>
-<p>Fourteen unsolved deaths with three objectives each, plus a five-round Weekend Challenge. Read the evidence, test the old theories, and work out who did it.</p>
+<p>Fifteen unsolved deaths with three objectives each, plus a five-round Weekend Challenge. Read the evidence, test the old theories, and work out who did it.</p>
 <div class="tally" id="tally"></div>
 <p style="margin-top:14px"><a href="tools/" style="color:#f1f3f2;font-weight:600">Open the Detective's Toolkit</a> <span style="color:#c2cac6">: cipher wheel, mirror alphabet, A=1, keyword cipher and an anagram board.</span></p>
 </header>
@@ -93,6 +93,7 @@ const CASES = [
   { file: 13, tab: 12, year: 1994, href: "cases/stats-lady/", no: "94-0319-S", title: "The Stats Lady", meta: "41 Pine Street, Hollis Falls · 1994", blurb: "The junior team's statistician dies in a fire after a playoff game. A smoker's accident, everyone said.", key: "stats-lady-v1" },
   { file: 14, tab: 13, year: 1986, href: "cases/last-reel/", no: "86-0719-R", title: "The Last Reel", meta: "Starlite Drive-In, Port Avon · 1986", blurb: "The projectionist is found dead in his booth at intermission. The coroner blamed an old carbon-arc lamp.", key: "last-reel-v1" },
   { file: 15, tab: 14, year: 1991, href: "cases/jackpot-night/", no: "91-1107-B", title: "Jackpot Night", meta: "St. Brendan's Hall, Cobalt Creek · 1991", blurb: "The bingo chairman is beaten to death counting the takings. A smashed back door, a missing cash box, a string of break-ins.", key: "jackpot-night-v1" },
+  { file: 16, tab: 15, year: 1987, href: "cases/spring-bonspiel/", no: "87-0314-C", title: "The Spring Bonspiel", meta: "Pike Lake Curling Club · 1987", blurb: "The club treasurer locks up after the bonspiel and vanishes with the cash. His car turns up at the airport. Thirty-nine years later, the clubhouse comes down.", key: "spring-bonspiel-v1" },
 ];
 const read = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
