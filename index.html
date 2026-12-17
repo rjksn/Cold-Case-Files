@@ -114,7 +114,8 @@ function render() {
     if (n === R) solved++; else if (n > 0 || (s && s.seen && s.seen.length)) started++;
     const status = c.pdf ? "Printable PDF" : n === R ? `Solved · ${hints} hint${hints === 1 ? "" : "s"}` : n > 0 ? `Objective ${n + 1} of ${R}` : (s && s.seen && s.seen.length ? "Started" : "Not started");
     const dots = c.pdf ? "" : `<span class="dots">${Array.from({ length: R }, (_, i) => i).map(i => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</span>`;
-    const isNew = c.file === newest && n === 0 && !(s && s.seen && s.seen.length);
+    let opened = false; try { opened = !!localStorage.getItem("ccf-opened:" + c.href.split("/").filter(Boolean).pop()); } catch (e) {}
+    const isNew = !opened && !s;
     return `<a class="f${c.wk ? " wk" : ""}" href="${esc(c.href)}" data-tab="${c.wk ? "WEEKEND " + String(c.wk).padStart(2, "0") : "FILE " + String(c.tab || c.file).padStart(2, "0")}">${n === R ? '<span class="stamp">SOLVED</span>' : ""}${isNew ? '<span class="newb">New</span>' : ""}${c.wk ? '<span class="wkb">Weekend Challenge</span>' : ""}<h2>${esc(c.title)}</h2><div class="meta">Case ${esc(c.no)}<br>${esc(c.meta)}</div><p>${esc(c.blurb)}</p><div class="prog">${dots}<span>${esc(status)}</span></div></a>`;
   }).join("");
   const web = CASES.filter(c => c.key).length;
