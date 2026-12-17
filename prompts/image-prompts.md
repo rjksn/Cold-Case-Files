@@ -65,9 +65,31 @@ A small brick parish hall beside a church at night in November, arched windows g
 ### 15 · The Spring Bonspiel · `spring-bonspiel`
 A long, low 1980s curling club building beside a frozen lake at night in March, one lit lounge window, a single car in a snowy lot, a pickup truck by a back door, bare trees.
 
+### 16 · Lock Thirty-Two · `lock-thirty-two`
+A small canal lock at dusk in summer, wooden lock gates and still water, a white lockmaster's hut with one lit window, pine trees, a small aluminum rental boat tied below the gates.
+
+### 17 · Seventy-Three · `seventy-three`
+A farmhouse at night in late October with a tall steel lattice radio tower beside a small lit shed, wire antennas strung from the tower, frost on the grass, a clear starry sky.
+
 ### Weekend 01 · The Bay Hotel · `bay-hotel`
 A two-storey brick small-town hotel on a snowy main street at night during a winter carnival, strings of coloured lights, a snowmobile parked outside, an ice sculpture, a lit bar window.
 
 ---
 
 When you have a few, push them to `images/headers/` or send them to Claude. Each page will show the photo if there is one and fall back to the drawing if not.
+
+
+---
+
+# Exhibit photos (optional)
+
+These sit inside an exhibit, above its caption. They're for atmosphere only: the caption always carries anything a clue needs, so a case works the same without them. Use the same shared style, but they can be daytime and don't need the dark left side. Aim for about 1200 × 800.
+
+Save as `images/cases/<slug>/<name>.webp` (or .jpg), under about 150 KB.
+
+### Lock Thirty-Two · `lock-thirty-two`
+- `boathouse`: An old wooden boathouse on a quiet river from the water, its water doors open, a small 1970s wooden runabout inside, overcast after rain, 1993 police photo look.
+- `dock`: An old wooden cottage dock and boathouse across a narrow river, seen from the opposite bank, summer, pine trees, slightly hazy.
+
+### Seventy-Three · `seventy-three`
+- `shack`: Inside a small farm radio shack at night, 1990s amateur radio transceivers on a desk, a paper log book open under a desk lamp, a map of the world on the wall, flash photo look. No readable text.
