@@ -271,8 +271,14 @@ function renderEvidence() {
   }
   $("#envs").innerHTML = h;
 }
+function shuf(arr, id) {
+  let h = 2166136261; for (const c of SALT + "|" + id) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; h = Math.imul(h ^ (h >>> 13), 3266489909) >>> 0; const j = h % (i + 1); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
 function qHTML(q, r) {
-  if (q.type === "choice") return `<div class="q" id="w-${q.id}"><p>${q.text}</p>` + q.opts.map(o => `<label class="opt"><input type="radio" name="${q.id}" value="${o.v}"><span>${o.t}</span></label>`).join("") + `<div id="f-${q.id}"></div></div>`;
+  if (q.type === "choice") return `<div class="q" id="w-${q.id}"><p>${q.text}</p>` + shuf(q.opts, q.id).map(o => `<label class="opt"><input type="radio" name="${q.id}" value="${o.v}"><span>${o.t}</span></label>`).join("") + `<div id="f-${q.id}"></div></div>`;
   /*tp*/if (q.type === "time") return `<div class="q" id="w-${q.id}"><p>${q.text}</p><div class="tp"><select id="th-${q.id}" onchange="tp('${q.id}')" aria-label="Hour"><option value="">Hour</option>${Array.from({length:12},(_,i)=>`<option>${i+1}</option>`).join("")}</select><span>:</span><select id="tm-${q.id}" onchange="tp('${q.id}')" aria-label="Minute"><option value="">Min</option>${Array.from({length:60},(_,i)=>`<option>${String(i).padStart(2,"0")}</option>`).join("")}</select><select id="ta-${q.id}" aria-label="a.m. or p.m."><option>a.m.</option><option>p.m.</option></select></div><input type="hidden" id="i-${q.id}" value=""><div id="f-${q.id}"></div></div>`;
   return `<div class="q" id="w-${q.id}"><p>${q.text}</p><input class="txt" id="i-${q.id}" inputmode="${q.type === "number" ? "numeric" : "text"}" autocomplete="off" aria-label="Your answer"><div id="f-${q.id}"></div></div>`;
 }
