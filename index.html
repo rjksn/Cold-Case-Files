@@ -52,6 +52,10 @@ main{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 60px}
 .confirm{display:none;gap:10px;margin-top:10px;flex-wrap:wrap}.confirm.on{display:flex}
 .confirm button{border-radius:6px;padding:10px 14px;min-height:44px;font:inherit;cursor:pointer;border:0;background:var(--ink);color:var(--bg)}
 .confirm button+button{background:none;color:var(--ink);border:1.5px solid var(--line)}
+.f.xm{background:#123524;color:#f3ead2;box-shadow:0 0 0 2px #b3121f inset,0 10px 22px rgba(0,0,0,.18)}
+.f.xm::before{background:#b3121f;color:#fff}
+.f.xm .stamp{background:transparent;color:#ffb3a6;border-color:#ffb3a6}
+.xmb{display:inline-block;background:#b3121f;color:#fff;font:800 12px "Libre Franklin",sans-serif;letter-spacing:.08em;text-transform:uppercase;border-radius:4px;padding:3px 8px;margin-bottom:10px}
 .f.wk{background:#1f2a44;color:#f3ead2;box-shadow:0 0 0 2px #c9a24a inset,0 10px 22px rgba(0,0,0,.18)}
 .f.wk::before{background:#c9a24a;color:#1f2a44}
 .wkb{display:inline-block;background:#c9a24a;color:#1f2a44;font:800 12px "Libre Franklin",sans-serif;letter-spacing:.08em;text-transform:uppercase;border-radius:4px;padding:3px 8px;margin-bottom:10px}
@@ -98,7 +102,7 @@ const CASES = [
   { file: 18, tab: 17, year: 1992, href: "cases/seventy-three/", no: "92-1025-H", title: "Seventy-Three", meta: "RR 2 Arden · 1992", blurb: "A radio amateur is found at the foot of his antenna tower on the night the clocks go back. His last log entry: someone at the door.", key: "seventy-three-v1" },
   /*CASES-END*/
 ];
-(() => { const n = CASES.filter(c => !c.wk).length, w = CASES.filter(c => c.wk).length, words = ["Zero","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen","Twenty"];
+(() => { const n = CASES.filter(c => !c.wk && !c.xm).length, w = CASES.filter(c => c.wk).length, words = ["Zero","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen","Twenty"];
   const el = document.getElementById("intro"); if (el) el.textContent = `${words[n] || n} unsolved deaths with three objectives each, plus ${w === 1 ? "a five-round Weekend Challenge" : (words[w] || w).toLowerCase() + " longer Weekend Challenges"}. Read the evidence, test the old theories, and work out who did it.`; })();
 const read = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -121,7 +125,7 @@ function render() {
     const dots = c.pdf ? "" : `<span class="dots">${Array.from({ length: R }, (_, i) => i).map(i => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</span>`;
     let opened = false; try { opened = !!localStorage.getItem("ccf-opened:" + c.href.split("/").filter(Boolean).pop()); } catch (e) {}
     const isNew = !opened && !s;
-    return `<a class="f${c.wk ? " wk" : ""}" href="${esc(c.href)}" data-tab="${c.wk ? "WEEKEND " + String(c.wk).padStart(2, "0") : "FILE " + String(c.tab || c.file).padStart(2, "0")}">${n === R ? '<span class="stamp">SOLVED</span>' : ""}${isNew ? '<span class="newb">New</span>' : ""}${c.wk ? '<span class="wkb">Weekend Challenge</span>' : ""}<h2>${esc(c.title)}</h2><div class="meta">Case ${esc(c.no)}<br>${esc(c.meta)}</div><p>${esc(c.blurb)}</p><div class="prog">${dots}<span>${esc(status)}</span></div></a>`;
+    return `<a class="f${c.wk ? " wk" : ""}${c.xm ? " xm" : ""}" href="${esc(c.href)}" data-tab="${c.wk ? "WEEKEND " + String(c.wk).padStart(2, "0") : c.xm ? "HOLLY RIDGE " + c.xm + "/6" : "FILE " + String(c.tab || c.file).padStart(2, "0")}">${n === R ? '<span class="stamp">SOLVED</span>' : ""}${isNew ? '<span class="newb">New</span>' : ""}${c.wk ? '<span class="wkb">Weekend Challenge</span>' : ""}${c.xm ? '<span class="xmb">Christmas series · part ' + c.xm + ' of 6</span>' : ""}<h2>${esc(c.title)}</h2><div class="meta">Case ${esc(c.no)}<br>${esc(c.meta)}</div><p>${esc(c.blurb)}</p><div class="prog">${dots}<span>${esc(status)}</span></div></a>`;
   }).join("");
   const web = CASES.filter(c => c.key).length;
   document.getElementById("tally").innerHTML = `<span>${solved} of ${web} solved</span>${started ? `<span>${started} in progress</span>` : ""}`;
