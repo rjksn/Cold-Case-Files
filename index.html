@@ -62,7 +62,7 @@ main{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 60px}
 <body>
 <header class="top">
 <h1>Cold Case Files</h1>
-<p>Seventeen unsolved deaths with three objectives each, plus a five-round Weekend Challenge. Read the evidence, test the old theories, and work out who did it.</p>
+<p id="intro">Unsolved deaths, three objectives each, plus longer Weekend Challenges. Read the evidence, test the old theories, and work out who did it.</p>
 <div class="tally" id="tally"></div>
 <p style="margin-top:14px"><a href="tools/" style="color:#f1f3f2;font-weight:600">Open the Detective's Toolkit</a> <span style="color:#c2cac6">: cipher wheel, mirror alphabet, A=1, keyword cipher and an anagram board.</span></p>
 </header>
@@ -96,7 +96,10 @@ const CASES = [
   { file: 16, tab: 15, year: 1987, href: "cases/spring-bonspiel/", no: "87-0314-C", title: "The Spring Bonspiel", meta: "Pike Lake Curling Club · 1987", blurb: "The club treasurer locks up after the bonspiel and vanishes with the cash. His car turns up at the airport. Thirty-nine years later, the clubhouse comes down.", key: "spring-bonspiel-v1" },
   { file: 17, tab: 16, year: 1993, href: "cases/lock-thirty-two/", no: "93-0814-L", title: "Lock Thirty-Two", meta: "Mink River Waterway · 1993", blurb: "A retired lockmaster is found dead in his boathouse after a summer storm. No road reaches his cottage; every visitor came by water.", key: "lock-thirty-two-v1" },
   { file: 18, tab: 17, year: 1992, href: "cases/seventy-three/", no: "92-1025-H", title: "Seventy-Three", meta: "RR 2 Arden · 1992", blurb: "A radio amateur is found at the foot of his antenna tower on the night the clocks go back. His last log entry: someone at the door.", key: "seventy-three-v1" },
+  /*CASES-END*/
 ];
+(() => { const n = CASES.filter(c => !c.wk).length, w = CASES.filter(c => c.wk).length, words = ["Zero","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen","Twenty"];
+  const el = document.getElementById("intro"); if (el) el.textContent = `${words[n] || n} unsolved deaths with three objectives each, plus ${w === 1 ? "a five-round Weekend Challenge" : (words[w] || w).toLowerCase() + " longer Weekend Challenges"}. Read the evidence, test the old theories, and work out who did it.`; })();
 const read = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 let sort = "new";
