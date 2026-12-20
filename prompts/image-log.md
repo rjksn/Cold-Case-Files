@@ -6,6 +6,7 @@ When the header and exhibit photos were last generated, and which take was kept.
 
 | Date | What | Seeds | Result |
 | --- | --- | --- | --- |
+| 2026-12-19 | Header retry: `bay-hotel`, prompt reworded (layout first, deserted street, blank unlit signboards) | 1013–1016 | 1014 kept |
 | 2026-12-17 | Headers: `spring-bonspiel`, `lock-thirty-two`, `seventy-three`. Exhibits: `lock-thirty-two/boathouse`, `lock-thirty-two/dock`, `seventy-three/shack` | 1001–1004 (shack also 1005–1012) | All six kept |
 | 2026-12-17 | Header retry: `bay-hotel` | 1009–1012 | None kept: every take has hotel or shop sign lettering |
 | 2026-12-16 | Headers for cases 01–14 and `bay-hotel` | 1001–1004 (`bay-hotel`, `night-train` 1001–1008) | 14 kept, none for `bay-hotel` |
@@ -40,7 +41,7 @@ Picks follow the checklist in `image-prompts.md`. Small patches of garbled lette
 | `spring-bonspiel` | 2026-12-17 | 1001 | notices by the door and truck badges blanked |
 | `lock-thirty-two` | 2026-12-17 | 1003 | mirrored, two wall signs and the boat's lettering blanked |
 | `seventy-three` | 2026-12-17 | 1002 | |
-| `bay-hotel` | 2026-12-17 | none | drawing still used. Ideas for a retry: "unlit sign boards", "deserted street, everyone gone home" |
+| `bay-hotel` | 2026-12-19 | 1014 | lettering on a vertical sign, a door plaque and four street signs blanked |
 
 ## Exhibit photos
 
