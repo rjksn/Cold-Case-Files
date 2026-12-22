@@ -417,6 +417,7 @@ html,body,button,a,input,label,textarea,select,.ex,.opt{touch-action:manipulatio
 .rd .rdin{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 main.wrap{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
 @media(max-width:600px){.rdbar b{flex-basis:100%}}
+@media(min-width:900px){main.wrap>div:has(>#p-case){position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain}main.wrap>div:has(>#p-case)>.case{position:static;max-height:none;overflow:visible}}
 </style>
 <button class="ccf-chip" id="ccfChip" type="button">Decode <span id="ccfChipT"></span></button>
 <div class="ccf-sheet" id="ccfSheet" role="dialog" aria-modal="true" aria-label="Detective's toolkit"><div class="ccf-bar"><b>Detective's Toolkit</b><button type="button" id="ccfClose">Close</button></div><iframe id="ccfFrame" title="Detective's toolkit" loading="lazy"></iframe></div>
