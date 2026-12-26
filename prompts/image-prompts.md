@@ -90,8 +90,10 @@ These sit inside an exhibit, above its caption. They're for atmosphere only: the
 Save as `images/cases/<slug>/<name>.webp` (or .jpg), under about 150 KB.
 
 ### Lock Thirty-Two · `lock-thirty-two`
-- `boathouse` (exhibit 1-08, Envelope 1): An old wooden boathouse on a quiet river from the water, its water doors open, a small 1970s wooden runabout inside, overcast after rain, 1993 police photo look.
-- `dock` (exhibit 2-08, Envelope 2): An old wooden cottage dock and boathouse across a narrow river, seen from the opposite bank, summer, pine trees, slightly hazy.
+- `boathouse` (exhibit 1-08, Envelope 1) **REDO, replace the current file:** 1993 police photograph, colour print, overcast light after rain. Straight-on view from the river of an old single-slip cottage boathouse: a long, plain wooden shed built out over the water on heavy timber cribs, with tight weathered board walls, a sound cedar-shingle roof and an open front. Inside, dark river water fills the middle, and a narrow plank dock runs around the boat on three sides, joined to the walls. A small 1970s wooden runabout floats low in that water, bow toward the back wall, with ropes to cleats on the dock. The back wall is solid boards in deep shadow. Trees close behind on the bank.
+  - Reject it if: the boat rests on a floor or deck, there is no water around the boat, or daylight shows through the walls.
+- `dock` (exhibit 2-08, Envelope 2) **REDO, replace the current file:** 1993 colour snapshot from a cottage lawn, looking straight across a narrow, calm river about 60 metres wide. On the far bank stands an old wooden covered boat slip: a weathered shed roof and board walls over the water, with a short wooden dock running along its outside. A small plain aluminum boat with an outboard motor is tied to that dock. Pine trees behind, slight summer haze, a strip of grass in the foreground.
+  - Reject it if: the camera is on the same shore as the boathouse, the water looks like a wide lake, or there is a sailboat.
 
 ### Seventy-Three · `seventy-three`
 - `shack` (exhibit 1-04, Envelope 1): Inside a small farm radio shack at night, 1990s amateur radio transceivers on a desk, a paper log book open under a desk lamp, a map of the world on the wall, flash photo look. No readable text.
