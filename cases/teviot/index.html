@@ -400,6 +400,10 @@ html,body,button,a,input,label,textarea,select,.ex,.opt{touch-action:manipulatio
 main.wrap{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
 @media(max-width:600px){.rdbar b{flex-basis:100%}}
 @media(min-width:900px){main.wrap .case{position:static;max-height:none;overflow:visible}}
+html:not(.ccf-hl) #rdb b:not(.ccf-lab),html:not(.ccf-hl) #rdb strong:not(.ccf-lab){font-weight:inherit}
+.ccf-hlrow{display:flex;align-items:flex-start;gap:12px;margin:18px 2px 0;color:#fff;min-height:44px;font-size:15px;line-height:1.4;cursor:pointer}
+.ccf-hlrow input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:#d9b45a}
+.ccf-hlrow small{display:block;opacity:.75;font-size:13px}
 </style>
 <button class="ccf-chip" id="ccfChip" type="button">Decode <span id="ccfChipT"></span></button>
 <div class="ccf-sheet" id="ccfSheet" role="dialog" aria-modal="true" aria-label="Detective's toolkit"><div class="ccf-bar"><b>Detective's Toolkit</b><button type="button" id="ccfClose">Close</button></div><iframe id="ccfFrame" title="Detective's toolkit" loading="lazy"></iframe></div>
@@ -432,6 +436,22 @@ window.addEventListener("message", e => {
 });
 const addBtn = (where, cls) => { const b = document.createElement("button"); b.type = "button"; b.textContent = "Toolkit"; b.className = cls; b.addEventListener("click", () => openKit("")); where && where.appendChild(b); };
 const bar = document.querySelector(".rdbar"); if (bar) { const b = document.createElement("button"); b.type = "button"; b.textContent = "Toolkit"; b.addEventListener("click", () => openKit((window.getSelection() + "").trim())); bar.insertBefore(b, document.getElementById("rdx")); }
+// Highlighted clues: off unless the player turns them on. Labels and headings stay bold either way.
+const HL = "ccf-highlight"; let hl = false; try { hl = localStorage.getItem(HL) === "1"; } catch (e) {}
+document.documentElement.classList.toggle("ccf-hl", hl);
+const paper = document.getElementById("rdb");
+const mark = () => paper.querySelectorAll("b,strong").forEach(b => {
+  const t = b.textContent.trim(), p = b.previousSibling, first = !p || (p.nodeType === 3 && !p.textContent.trim() && !p.previousSibling) || (p.nodeName === "BR");
+  if (b.closest(".lh,.c,.box,.mast,.label,th,h2,h3,h4") || (first && /[:.]$/.test(t))) b.classList.add("ccf-lab");
+});
+if (paper) { new MutationObserver(mark).observe(paper, { childList: true }); mark(); }
+if (paper) {
+  const row = document.createElement("label"); row.className = "ccf-hlrow";
+  row.innerHTML = '<input type="checkbox"><span>Highlight key details<small>Puts the important parts of each exhibit in bold. Applies to every case.</small></span>';
+  const box = row.querySelector("input"); box.checked = hl;
+  box.addEventListener("change", () => { document.documentElement.classList.toggle("ccf-hl", box.checked); try { localStorage.setItem(HL, box.checked ? "1" : "0"); } catch (e) {} });
+  paper.insertAdjacentElement("afterend", row);
+}
 const nrow = document.querySelector("#p-notes .row"); if (nrow) addBtn(nrow, "btn ghost ccf-tk");
 }
 </script>
