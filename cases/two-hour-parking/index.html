@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two-Hour Parking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Caveat:wght@500;700&family=Libre+Franklin:wght@400;600;800&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a hushed backstage cold-case game, adult and exact
+   IDEA   a detective's case desk: evidence folders, typed reports, a pad of notes
+   PICTURE a small-town main street
+   COLOUR white ground, charcoal ink, oxblood accent, brass detail; night is charcoal
+   TYPE   Libre Franklin 800 display + Libre Franklin text; documents in Courier Prime, Caveat, Lora
+   LAYOUT laptop: scene band, then evidence locker left and case panel right; phone: scene, tabs, one column */
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f5,#121517);--ink:light-dark(#16191c,#e8ebe9);--mute:light-dark(#5d656b,#9aa3a8);--line:light-dark(#d9ddd9,#2b3236);--card:light-dark(#ffffff,#1b2023);--spruce:light-dark(#7a5a12,#d9b45a);--red:light-dark(#9b1323,#ff7a85);--soft:light-dark(#eef1ee,#192024)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0}
+.scene{position:relative;height:clamp(240px,40vh,400px);background:#26304f;overflow:hidden}
+.scene::after{content:"";position:absolute;left:0;right:0;top:0;height:62%;background:linear-gradient(90deg,rgba(8,12,22,.72) 0,rgba(8,12,22,.4) 45%,rgba(8,12,22,0) 75%);-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent);pointer-events:none}
+.title{z-index:2;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.title{position:absolute;left:max(5vw,16px);top:clamp(18px,4vh,40px);color:#f3f5f4;max-width:min(30rem,62%)}
+.title h1{font-weight:800;font-size:clamp(32px,5.4vw,52px);text-wrap:balance}
+.title p{margin:6px 0 0;color:#c7d2d8;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{background:rgba(10,16,22,.62);border:1px solid rgba(255,255,255,.25);color:#f3f5f4;border-radius:99px;padding:3px 10px;font-size:13px;white-space:nowrap}
+.tabs{position:sticky;top:0;z-index:5;display:flex;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+.tabs button{flex:1;background:none;border:0;border-bottom:3px solid transparent;padding:12px 6px;min-height:48px;color:var(--mute);font-weight:600;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--red)}
+.wrap{max-width:1240px;margin:0 auto;padding:20px max(5vw,16px) 60px;display:grid;gap:28px}
+@media(min-width:900px){.tabs{display:none}.wrap{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}.panel{display:block!important}.case{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}}
+@media(max-width:899px){.panel{display:none}.panel.on{display:block}}
+.sec h2{font-size:22px;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 14px;font-size:15px}
+.env{margin:0 0 22px}
+.env h3{font-size:16px;margin:0 0 10px;color:var(--spruce)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.ex{position:relative;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 12px 12px 16px;cursor:pointer;color:var(--ink);min-height:92px;display:flex;flex-direction:column;gap:4px;transition:transform .15s}
+.ex::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:0 3px 3px 0;background:var(--spruce);opacity:.6}
+.ex:hover{transform:translateY(-2px)}
+.ex:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.ex .n{font-size:13px;color:var(--mute)}
+.ex .t{font-weight:600;font-size:15px;line-height:1.3}
+.ex .k{font-size:13px;color:var(--mute);margin-top:auto}
+.ex .new{position:absolute;right:8px;top:8px;background:var(--red);color:#fff;font-size:12px;border-radius:3px;padding:1px 6px}
+.locked{border:1.5px dashed var(--line);border-radius:6px;padding:18px;color:var(--mute);font-size:15px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px}
+.case h2{font-size:clamp(26px,3vw,34px);margin:4px 0 8px}
+.rnd{font-size:14px;color:var(--red);font-weight:600}
+.q{border-top:1px solid var(--line);padding:16px 0}
+.q p{margin:0 0 10px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border:1px solid var(--line);border-radius:6px;margin-bottom:6px;cursor:pointer;background:var(--bg)}
+.opt input{margin-top:4px;width:18px;height:18px;flex:none;accent-color:var(--red)}
+.opt:has(input:checked){border-color:var(--ink)}
+.txt{width:100%;max-width:220px;padding:10px 12px;border:1.5px solid var(--mute);border-radius:6px;background:var(--bg);color:var(--ink);font-size:16px}
+.fb{font-size:15px;margin-top:8px;padding:8px 10px;border-radius:6px}
+.fb.ok{background:color-mix(in srgb,var(--spruce) 16%,transparent);color:var(--spruce)}
+.fb.no{background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red)}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:6px;padding:12px 18px;min-height:44px;font-weight:600;cursor:pointer}
+.btn.ghost{background:none;color:var(--ink);border:1.5px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.hint{background:var(--soft);border-radius:6px;padding:10px 12px;margin-top:8px;font-size:15px}
+.sol{border-left:4px solid var(--spruce);padding:2px 0 2px 14px;margin:14px 0}
+.sol h3{font-size:18px;margin:6px 0}
+.sol p{margin:0 0 10px;font-size:15.5px}
+details.past{border-top:1px solid var(--line);padding:10px 0}
+details.past summary{cursor:pointer;font-weight:600;min-height:32px}
+textarea{width:100%;min-height:220px;padding:12px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:16px/1.5 "Courier Prime",monospace}
+.small{font-size:13px;color:var(--mute)}
+.confirm{display:none}.confirm.on{display:flex}
+/* reader */
+.rd{position:fixed;inset:0;z-index:20;background:rgba(10,14,16,.94);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 12px}
+.rd.on{display:flex}
+.rdin{width:min(760px,100%)}
+.rdbar{display:flex;gap:8px;align-items:center;color:#fff;margin-bottom:10px;flex-wrap:wrap}
+.rdbar b{flex:1;font-size:15px}
+.rdbar button{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:6px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer}
+.paper{background:#fdfcf8;color:#1b1b19;border-radius:3px;padding:clamp(18px,5vw,44px);box-shadow:0 2px 0 #d9d6cc,0 12px 30px rgba(0,0,0,.3);font-size:16px;line-height:1.55}
+.paper p{margin:0 0 12px}
+.paper.typed{font-family:"Courier Prime",monospace;font-size:15.5px}
+.paper.print{font-family:"Libre Franklin",sans-serif}
+.paper.letter{font-family:"Lora",serif;font-size:16.5px}
+.paper.hand{font-family:"Libre Franklin",sans-serif;background:#fffef6 repeating-linear-gradient(#fffef6 0 31px,#c9d7e6 31px 32px)}
+.paper .hand,.paper.hand .hand{font-family:"Caveat",cursive;font-size:23px;line-height:32px;color:#1b2f6b;margin:0 0 0}
+.paper .hand.big{font-size:27px}
+.paper .hand2{font-family:"Caveat",cursive;font-size:21px;color:#8a1c1c}
+.lh{display:flex;justify-content:space-between;gap:12px;border-bottom:2px solid #222;padding-bottom:6px;margin-bottom:14px;font-family:"Libre Franklin",sans-serif;flex-wrap:wrap}
+.lh b{display:block;font-size:15px;letter-spacing:.01em}
+.lh small{display:block;font-size:13px;color:#555}
+.paper .c{text-align:center}.paper .r{text-align:right}
+.paper .box{border:1.5px solid #222;padding:10px 12px}
+.paper .small{font-size:13.5px;color:#555}
+.paper .sig{font-family:"Caveat",cursive;font-size:26px;color:#1b2f6b}
+.paper .stamp{display:inline-block;border:3px double #b3121f;color:#b3121f;font-family:"Libre Franklin";font-weight:800;padding:4px 10px;transform:rotate(-3deg)}
+.paper .note{color:#8a1c1c!important}
+table.form{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:14px}
+table.form td{border:1px solid #666;padding:4px 8px;vertical-align:top}
+table.form td span{display:block;font-family:"Libre Franklin";font-size:11.5px;color:#555}
+.scroll{overflow-x:auto}
+table.ledger{width:100%;border-collapse:collapse;font-size:14.5px;margin-bottom:12px}
+table.ledger th{text-align:left;font-family:"Libre Franklin";font-size:13px;border-bottom:1.5px solid #333;padding:5px 6px;background:#efece3}
+table.ledger td{border-bottom:1px solid #ddd8cb;padding:5px 6px;vertical-align:top}
+table.ledger.num td:first-child{white-space:nowrap}
+table.ledger.hand td{font-family:"Caveat",cursive;font-size:21px;color:#1b2f6b;line-height:1.2}
+.tape{background:#23282b;color:#e6efe9;font-family:"Courier Prime",monospace;padding:16px;border-radius:4px;margin:0 0 12px;font-size:15px}
+.cal{margin-top:16px;background:#fff;border:1px solid #ccc;padding:12px 14px;font-family:"Caveat",cursive;font-size:23px;line-height:1.35;color:#1b2f6b;box-shadow:2px 2px 0 #ddd}
+.cal b{font-family:"Libre Franklin";font-size:13px;color:#7a1c1c}
+.photo{width:100%;height:auto;display:block;border:6px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);margin:0 0 12px}
+.small-photo{max-width:300px}
+.label{background:#fff;border:1.5px solid #333;border-radius:4px;padding:12px 14px;font-family:"Libre Franklin";margin:0 0 16px;max-width:440px}
+.lab-h{font-weight:800;font-size:14px;border-bottom:1px solid #333;padding-bottom:4px;margin-bottom:6px}
+.lab-n{font-weight:800;font-size:18px}.lab-d{font-size:15px;margin:4px 0}.lab-i{font-weight:600;font-size:15px;background:#fff6c9;padding:3px 6px;margin:6px 0}.lab-r{font-size:13px;color:#444}
+.typed-block{font-family:"Courier Prime",monospace;font-size:15px;margin-top:10px}
+.paper.news{font-family:"Lora",serif}.mast{font-family:"Lora",serif;font-weight:700;font-size:clamp(24px,5vw,34px);text-align:center;border-bottom:3px double #222}
+.dl{display:flex;justify-content:space-between;font-size:13px;border-bottom:1px solid #222;margin-bottom:12px}
+.paper h4{font-family:"Libre Franklin";font-weight:800;font-size:24px;line-height:1.1;margin:0 0 10px}
+table.ledger.mono td{font-family:"Courier Prime",monospace;font-size:14px}
+table.ledger td.day{background:#efece3;font-weight:700;font-family:"Libre Franklin"}
+.card{background:#fff;border:1px solid #bbb;border-left:6px solid #9b1323;padding:14px 16px;font-family:"Courier Prime",monospace;line-height:1.6}
+.receipt{background:#fff;width:min(260px,100%);margin:0 auto 14px;padding:14px;font-family:"Courier Prime",monospace;font-size:14px;line-height:1.5;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.tw{font-family:"Courier Prime",monospace;font-size:19px;line-height:1.7;background:#fff;border:1px solid #ccc;padding:14px 16px;margin:0 0 14px;letter-spacing:.02em}
+.tw .up{position:relative;top:-4px}.tw .dn{position:relative;top:4px}.tw .faint{opacity:.32}.tw .heavy{font-weight:700;text-shadow:0 0 1px #000}.tw .tilt{display:inline-block;transform:rotate(14deg)}
+.wire{font-family:"Courier Prime",monospace;font-size:14.5px;background:#fbf8ea;border-left:4px solid #c8b56a;padding:12px 14px;line-height:1.6}
+.paper .type{font-family:"Courier Prime",monospace;font-size:15.5px;line-height:1.5}
+.paper .lh .org{font-family:"Libre Franklin";font-weight:700;font-size:15px}.paper .lh .sub{font-family:"Libre Franklin";font-size:13px;color:#555}
+table.formgrid{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:14px}table.formgrid td{border:1px solid #666;padding:4px 8px;vertical-align:top}table.formgrid td .lbl{display:block;font-family:"Libre Franklin";font-size:11.5px;color:#555;text-transform:uppercase}
+table.ledger.greenbar tr:nth-child(4n+1) td,table.ledger.greenbar tr:nth-child(4n+2) td{background:#e3eedb}
+.paper .center{text-align:center}.paper svg{max-width:100%;height:auto}
+.paper .hand{font-family:"Caveat",cursive}
+.paper .scroll>table.ledger{min-width:600px}
+.paper td.hand,.paper span.hand{font-size:1.3em;line-height:1.25;color:#1b2f6b}
+@media(max-width:600px){.paper [style*="display:flex"]{flex-direction:column;align-items:stretch!important}.paper [style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr!important}.paper{padding:16px}}
+.sketch{width:100%;height:auto;display:block;margin:0 0 14px;border:1px solid #ccc}
+.sk{font-family:"Courier Prime",monospace;font-size:15px;fill:#222}.sk.b{font-weight:700}.sk.s{font-size:13px}.sk.i{font-style:italic;fill:#3d6a80}.sk.r{fill:#b3121f;font-weight:700}.sk.bl{fill:#2b4a8b;font-weight:700}
+@media(max-width:600px){table.ledger{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid #ddd8cb}.stack td{border:0;padding:2px 0}.title{max-width:92%}.chip.x{display:none}.scene{height:clamp(300px,44vh,380px)}}
+@media(prefers-reduced-motion:reduce){.ex{transition:none}.flake,.blink{animation:none!important}}
+.flake{animation:fall linear infinite}
+@keyframes fall{from{transform:translateY(-20px)}to{transform:translateY(440px)}}
+.blink{animation:blink 2s steps(1) infinite}@keyframes blink{50%{opacity:.15}}
+.tp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.tp select{padding:9px 8px;border:1.5px solid var(--mute);border-radius:6px;background:var(--bg);color:var(--ink);font-size:16px}
+</style>
+<!-- ccf-photo --><style>.scene .hdr{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;opacity:0;transition:opacity .4s}.scene.hasphoto .hdr{opacity:1}.scene.hasphoto>svg{visibility:hidden}.scene.hasphoto::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(8,12,22,.8) 0,rgba(8,12,22,.45) 42%,rgba(8,12,22,0) 70%);pointer-events:none}@media (max-width:640px){.scene.hasphoto::before{background:linear-gradient(180deg,rgba(8,12,22,.86) 0,rgba(8,12,22,.72) 45%,rgba(8,12,22,.35) 72%,rgba(8,12,22,.1) 100%)}}.scene .title{z-index:2}</style><!-- /ccf-photo --><!-- ccf-photo --><script>try{localStorage.setItem("ccf-opened:two-hour-parking","1")}catch(e){}</script><!-- /ccf-photo --></head>
+<body>
+<header class="scene" aria-label="A small-town main street in winter with shops and parking meters"><!-- ccf-photo --><img class="hdr" alt="" src="../../images/headers/two-hour-parking.webp" onload="this.parentNode.classList.add('hasphoto')" onerror="if(!this.dataset.j){this.dataset.j=1;this.src='../../images/headers/two-hour-parking.jpg'}else this.remove()"><!-- /ccf-photo -->
+<svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="xsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1022"/><stop offset="1" stop-color="#26324e"/></linearGradient></defs>
+<rect width="1200" height="420" fill="url(#xsk)"/>
+<g id="stars" fill="#eef2fa"></g>
+<g transform="translate(900 110)"><rect x="0" y="80" width="120" height="150" fill="#e8e4da"/><path d="M-8 82 L60 30 L128 82Z" fill="#cfc9bc"/><rect x="42" y="-20" width="36" height="60" fill="#e8e4da"/><path d="M38 -20 L60 -90 L82 -20Z" fill="#cfc9bc"/><rect x="48" y="120" width="24" height="40" rx="12" fill="#f2c870"/></g>
+<g transform="translate(640 230)"><rect x="0" y="20" width="150" height="90" fill="#3a3f52"/><path d="M-10 22 L75 -20 L160 22Z" fill="#eef2fa"/><rect x="24" y="44" width="30" height="26" fill="#f2c870"/><rect x="96" y="44" width="30" height="26" fill="#f2c870"/></g>
+<g id="bulbs"></g>
+<path d="M0 330 C240 324 480 340 720 330 C920 324 1060 336 1200 330 V420 H0Z" fill="#e8edf5"/>
+<path d="M0 360 C260 352 520 370 760 362 C960 356 1080 366 1200 360 V420 H0Z" fill="#d3dbe8"/>
+</svg>
+<div class="title"><a class="back" href="../../" style="display:inline-block;color:#e8ece9;font-size:14px;text-decoration:none;border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:3px 12px;margin-bottom:10px;background:rgba(10,16,22,.55)">&#8592; All cases</a><h1>Two-Hour Parking</h1><p>Cold case 83-1217 &middot; Larkfield, Ontario &middot; December 1983</p><div class="chips" id="chips"></div></div>
+</header>
+<nav class="tabs" role="tablist" aria-label="Sections">
+<button role="tab" id="tab-case" aria-selected="true" data-p="case">Case</button>
+<button role="tab" id="tab-ev" aria-selected="false" data-p="ev">Evidence</button>
+<button role="tab" id="tab-notes" aria-selected="false" data-p="notes">Notes</button>
+</nav>
+<main class="wrap">
+<section class="panel sec" id="p-ev" aria-labelledby="ev-h">
+<h2 id="ev-h">Evidence locker</h2>
+<p class="sub">Tap a file to read it. New envelopes open when you solve each objective.</p>
+<div id="envs"></div>
+</section>
+<div>
+<section class="panel on case" id="p-case" aria-live="polite"></section>
+<section class="panel sec" id="p-notes" style="margin-top:20px">
+<h2>Detective's notes</h2>
+<p class="sub">Saved in this browser only.</p>
+<textarea id="notes" placeholder="Fri 25 Feb&#10;10:15  Walter goes to office&#10;..."></textarea>
+<div class="row"><button class="btn ghost" id="reset">Start the case over</button>
+<span class="confirm" id="confirm"><button class="btn" id="yes">Yes, wipe my progress</button><button class="btn ghost" id="no">Cancel</button></span></div>
+</section>
+</div>
+</main>
+<div class="rd" id="rd" role="dialog" aria-modal="true" aria-labelledby="rdt">
+<div class="rdin"><div class="rdbar"><b id="rdt"></b><button id="rdp" aria-label="Previous file">&#8592;</button><button id="rdn" aria-label="Next file">&#8594;</button><button id="rdx">Close</button></div><article class="paper" id="rdb"></article></div>
+</div>
+<script>
+{
+const DATA = {"meta": {"title": "Two-Hour Parking", "sub": "Cold case 83-1217 &middot; Larkfield, Ontario &middot; December 1983", "envs": ["Envelope 1 &middot; the shop", "Envelope 2 &middot; the stock book", "Envelope 3 &middot; the meter"]}, "docs1": [{"id": "1-01", "title": "Briefing", "kind": "Letter", "cls": "typed", "html": "<div class=\"lh\"><div><b>LAKE ARDELL REGIONAL POLICE<\/b><small>Cold Case Review Unit<\/small><\/div><small>Cold case 83-1217<br>December 2026<\/small><\/div>\n<p>Detective,<\/p>\n<p>Saturday, December 17, 1983, the busiest shopping day of the year on Larkfield's Main Street. <b>Nora Quist<\/b>, 61, who ran Quist Antiques at number 52, was found dead in her back room at ten past three, struck with a brass candlestick from her own stock. The front door was locked with her \"Back at\" clock sign hanging in it.<\/p>\n<p>Three envelopes.<\/p>\n<p class=\"box\"><b>Objective 1:<\/b> Work out when Nora Quist died, and how her killer got in.<\/p>\n<p>N. Okafor<\/p>"}, {"id": "1-02", "title": "O.P.P. report (1983)", "kind": "Police report", "cls": "typed", "html": "<div class=\"lh\"><div><b>ONTARIO PROVINCIAL POLICE<\/b><small>Larkfield detachment<\/small><\/div><small>17 Dec 1983<\/small><\/div>\n<p class=\"c\"><b>HOMICIDE &mdash; QUIST, Nora (61), Quist Antiques, 52 Main St.<\/b><\/p>\n<p><b>Found:<\/b> 15:10 by her nephew Owen Quist, who has a key, in the back room. Front door locked, \"Back at\" sign hung inside the glass. Lane door at the back <b>unlocked, not forced<\/b>; it locks only with a key or by the bolt on the inside.<\/p>\n<p><b>Missing:<\/b> see stock book. Cash drawer not touched.<\/p>"}, {"id": "1-03", "title": "Cash register tape (last lines)", "kind": "Records", "cls": "print", "html": "<table class=\"ledger\"><thead><tr><th>Time<\/th><th>Entry<\/th><th>$<\/th><\/tr><\/thead><tr><td>12:31<\/td><td>Sale #0417 &mdash; pair of brass sconces<\/td><td>38.00<\/td><\/tr><tr><td>12:44<\/td><td>Sale #0418 &mdash; quilt<\/td><td>65.00<\/td><\/tr><tr><td>12:58<\/td><td>Sale #0419 &mdash; Christmas ornaments<\/td><td>6.50<\/td><\/tr><tr><td>13:02<\/td><td>Z total &mdash; drawer closed<\/td><td><\/td><\/tr><\/table><p class=\"small\">The register prints the time on every line.<\/p>"}, {"id": "1-04", "title": "The &ldquo;Back at&rdquo; sign", "kind": "Exhibit", "cls": "print", "html": "\n<p>A cardboard clock face with movable hands and the printed words \"BACK AT,\" hung inside the glass of the front door. As found: hands set to <b>2:00<\/b>.<\/p>\n<p class=\"small\">Nora's nephew: \"Saturdays she shut one to two for her dinner and did the books in the back. She set the sign to two every time.\"<\/p>"}, {"id": "1-05", "title": "Statement: Iris Kemp, Kemp's Bakery (1983)", "kind": "Statement", "cls": "typed", "html": "<div class=\"lh\"><div><b>ONTARIO PROVINCIAL POLICE<\/b><small>Larkfield detachment<\/small><\/div><small>17 Dec 1983<\/small><\/div><table class=\"form\"><tr><td><span>Witness<\/span>KEMP, Iris (55), bakery, 50 Main St.<\/td><td><span>Taken by<\/span>Det. Cst. A. Ruiz<\/td><\/tr><\/table>\n<p>Nora flipped her sign and locked up at about five past one; I waved to her through the window. The lane behind our shops runs along all the back doors. About quarter past one I took the bread trays out the back and I heard Nora's lane door bolt being drawn back, inside, the way it squeaks. She was letting someone in. I didn't see who; I went straight in again. Folk often came to her back door when she was closed: dealers.<\/p>"}], "quiz1": {"title": "Closed for dinner", "intro": "The shop kept its own record of the last hour.", "qs": [{"id": "r1q1", "type": "time", "text": "When did Nora close her cash drawer for the last time?", "h": "6bea007dd824794cffb8a3f1609fed481df3d186df6d16e6c5584d148a2858c3", "nudge": "Read the last line of the register tape."}, {"id": "r1q2", "type": "choice", "text": "How did the killer get into the shop?", "h": "3e51c5ef45e6e47c038b8bd50a9877afc9becbd94fc9139ca6769302186c2672", "opts": [{"v": "lane", "t": "Nora let them in at the lane door", "n": ""}, {"v": "front", "t": "With a key, through the front door", "n": "The front was locked with her sign in it."}, {"v": "forced", "t": "By forcing the lane door open", "n": "The lane door wasn't forced."}, {"v": "hid", "t": "By hiding in the shop until she closed", "n": "Mrs. Kemp heard the bolt drawn back from inside."}]}, {"id": "r1q3", "type": "time", "text": "At about what time did Mrs. Kemp hear the bolt?", "h": "056dfee60a22ae8d720b29b53f143500feda73fc122826485a70c786852e5081", "nudge": "Read her statement."}], "hints": ["The tape (1-03) ends with the drawer closed at 13:02. Mrs. Kemp (1-05) saw her lock up at about five past one.", "The lane door locks only with a key or the inside bolt (1-02). It wasn't forced. Mrs. Kemp heard the bolt drawn back from inside.", "At about 1:15 Nora let someone in at the back. Somebody she'd open her door to during her dinner hour: a dealer, as Mrs. Kemp says."]}, "blobs": ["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"]};
+const SALT = "larkfield-83";
+const KEY = "meter-v1";
+const $ = s => document.querySelector(s);
+const enc = new TextEncoder();
+const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+const sha256js = (bytes) => {
+    const K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+    const H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    const l = bytes.length, n = ((l + 9 + 63) >> 6) << 6, m = new Uint8Array(n);
+    m.set(bytes); m[l] = 0x80;
+    const dv = new DataView(m.buffer); dv.setUint32(n - 4, l * 8); dv.setUint32(n - 8, Math.floor(l / 0x20000000));
+    const w = new Uint32Array(64), r = (x, k) => (x >>> k) | (x << (32 - k));
+    for (let o = 0; o < n; o += 64) {
+      for (let i = 0; i < 16; i++) w[i] = dv.getUint32(o + i * 4);
+      for (let i = 16; i < 64; i++) { const a = w[i - 15], b = w[i - 2]; w[i] = (w[i - 16] + (r(a, 7) ^ r(a, 18) ^ (a >>> 3)) + w[i - 7] + (r(b, 17) ^ r(b, 19) ^ (b >>> 10))) | 0; }
+      let [a, b, c, d, e, f, g, h] = H;
+      for (let i = 0; i < 64; i++) {
+        const t1 = (h + (r(e, 6) ^ r(e, 11) ^ r(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + w[i]) | 0;
+        const t2 = ((r(a, 2) ^ r(a, 13) ^ r(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+      }
+      H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0; H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+    }
+    const out = new DataView(new ArrayBuffer(32)); H.forEach((x, i) => out.setUint32(i * 4, x)); return out.buffer;
+  };
+  const sha = async s => (window.crypto && crypto.subtle) ? crypto.subtle.digest("SHA-256", enc.encode(s)) : sha256js(enc.encode(s));
+
+let S = { solved: [], hints: DATA.meta.envs.map(() => 0), notes: "", seen: [], wrong: 0 };
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
+const hot = window.claude && window.claude.hot;
+if (hot && hot.data && hot.data.solved) S = Object.assign(S, hot.data);
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+if (hot && hot.snapshot) hot.snapshot(() => S);
+
+const NR = DATA.meta.envs.length;
+const rounds = [{ docs: DATA.docs1, quiz: DATA.quiz1 }];
+let epi = null, killer = "";
+
+function tp(id){const h=document.getElementById("th-"+id).value,m=document.getElementById("tm-"+id).value;document.getElementById("i-"+id).value=h&&m?h+":"+m:"";}
+function norm(q, v) {
+  v = String(v || "").trim().toLowerCase();
+  if (q.type === "choice") return v;
+  if (q.type === "word") return v.replace(/[^a-z]/g, "");
+  const d = v.replace(/\D/g, "");
+  if (q.type === "number") return d.replace(/^0+(?=\d)/, "");
+  let t = d.padStart(4, "0").slice(-4);
+  let hh = +t.slice(0, 2);
+  if (hh === 0) hh = 12; else if (hh > 12) hh -= 12;
+  return String(hh).padStart(2, "0") + t.slice(2);
+}
+async function decrypt(b64, key) {
+  const bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+  const n = Math.ceil(bin.length / 32);
+  const blocks = await Promise.all(Array.from({ length: n }, (_, i) => sha(key + "#" + i)));
+  const ks = new Uint8Array(n * 32);
+  blocks.forEach((b, i) => ks.set(new Uint8Array(b), i * 32));
+  const out = bin.map((x, i) => x ^ ks[i]);
+  const txt = new TextDecoder().decode(out);
+  if (!txt.startsWith("CASEOK:")) throw new Error("bad key");
+  return JSON.parse(txt.slice(7));
+}
+async function unlock(r, answers) {
+  const quiz = rounds[r].quiz;
+  const key = quiz.qs.map(q => q.id + "=" + answers[q.id]).join("|");
+  const cands = [].concat(DATA.blobs[r]);
+  let p = null;
+  for (const b of cands) { try { p = await decrypt(b, key); break; } catch (e) {} }
+  if (!p) throw new Error("bad key");
+  rounds[r].sol = p.sol;
+  if (p.docs) rounds[r + 1] = { docs: p.docs, quiz: p.quiz };
+  if (p.epi) { epi = p.epi; killer = p.killer; }
+}
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const cur = () => S.solved.length;
+const allDocs = () => rounds.flatMap(r => r.docs);
+const used = () => S.hints.reduce((a, b) => a + b, 0);
+
+function chips() {
+  const r = Math.min(cur() + 1, NR);
+  $("#chips").innerHTML = (cur() >= NR ? `<span class="chip">Case closed</span>` : `<span class="chip">Objective ${r} of ${NR}</span>`) +
+    `<span class="chip x">${allDocs().length} exhibits</span><span class="chip">${used()} hint${used() === 1 ? "" : "s"} used</span>`;
+}
+function renderEvidence() {
+  const names = DATA.meta.envs;
+  let h = "";
+  for (let i = 0; i < NR; i++) {
+    h += `<div class="env"><h3>${names[i]}</h3>`;
+    if (rounds[i]) h += `<div class="grid">` + rounds[i].docs.map(d => `<button class="ex" data-id="${d.id}">${S.seen.includes(d.id) ? "" : '<span class="new">New</span>'}<span class="n">Exhibit ${d.id}</span><span class="t">${d.title}</span><span class="k">${d.kind}</span></button>`).join("") + `</div>`;
+    else h += `<div class="locked">Sealed. Solve objective ${i} to open it.</div>`;
+    h += `</div>`;
+  }
+  $("#envs").innerHTML = h;
+}
+function shuf(arr, id) {
+  let h = 2166136261; for (const c of SALT + "|" + id) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; h = Math.imul(h ^ (h >>> 13), 3266489909) >>> 0; const j = h % (i + 1); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function qHTML(q, r) {
+  if (q.type === "choice") return `<div class="q" id="w-${q.id}"><p>${q.text}</p>` + shuf(q.opts, q.id).map(o => `<label class="opt"><input type="radio" name="${q.id}" value="${o.v}"><span>${o.t}</span></label>`).join("") + `<div id="f-${q.id}"></div></div>`;
+  /*tp*/if (q.type === "time") return `<div class="q" id="w-${q.id}"><p>${q.text}</p><div class="tp"><select id="th-${q.id}" onchange="tp('${q.id}')" aria-label="Hour"><option value="">Hour</option>${Array.from({length:12},(_,i)=>`<option>${i+1}</option>`).join("")}</select><span>:</span><select id="tm-${q.id}" onchange="tp('${q.id}')" aria-label="Minute"><option value="">Min</option>${Array.from({length:60},(_,i)=>`<option>${String(i).padStart(2,"0")}</option>`).join("")}</select><select id="ta-${q.id}" aria-label="a.m. or p.m."><option>a.m.</option><option>p.m.</option></select></div><input type="hidden" id="i-${q.id}" value=""><div id="f-${q.id}"></div></div>`;
+  return `<div class="q" id="w-${q.id}"><p>${q.text}</p><input class="txt" id="i-${q.id}" inputmode="${q.type === "number" ? "numeric" : "text"}" autocapitalize="off" spellcheck="false" autocomplete="off" aria-label="Your answer"><div id="f-${q.id}"></div></div>`;
+}
+function renderCase() {
+  const r = cur();
+  let h = "";
+  const past = S.solved.map((_, i) => rounds[i].sol ? `<details class="past"${i === r - 1 && r < NR ? " open" : ""}><summary>Solution ${i + 1}: ${rounds[i].quiz.title}</summary><div class="sol">${rounds[i].sol}</div></details>` : "").join("");
+  if (r >= NR) {
+    const n = used();
+    const rank = n === 0 ? "Chief of Detectives" : n <= Math.round(2 * NR / 3) ? "Detective Sergeant" : n <= Math.round(5 * NR / 3) ? "Detective" : "Constable";
+    h = `<p class="rnd">Case closed</p><h2>${esc(killer)}</h2><div class="sol">${rounds[NR - 1].sol}</div><div class="sol"><h3>Epilogue</h3>${epi || ""}<p><i>Insp. N. Okafor</i></p></div><p><b>Your rating: ${rank}</b> &middot; ${n} hint${n === 1 ? "" : "s"} used, ${S.wrong} wrong submission${S.wrong === 1 ? "" : "s"}.</p>` + past.replace(/ open/g, "");
+    $("#p-case").innerHTML = h; chips(); return;
+  }
+  const quiz = rounds[r].quiz;
+  const hn = S.hints[r];
+  h = `<p class="rnd">Objective ${r + 1} of ${NR}</p><h2>${quiz.title}</h2><p>${quiz.intro}</p>` + quiz.qs.map(q => qHTML(q, r)).join("") +
+    `<div class="row"><button class="btn" id="check">Check my answers</button><span id="res" class="small"></span></div>` +
+    `<div class="q"><p><b>Stuck?</b> Hints get stronger as you go.</p>` + quiz.hints.slice(0, hn).map((t, i) => `<div class="hint"><b>Hint ${i + 1}.</b> ${t}</div>`).join("") +
+    (hn < 3 ? `<div class="row"><button class="btn ghost" id="hint">Reveal hint ${hn + 1} of 3</button></div>` : "") + `</div>` + past;
+  $("#p-case").innerHTML = h;
+  chips();
+}
+async function check() {
+  const r = cur(), quiz = rounds[r].quiz, ans = {};
+  let ok = 0, missing = 0;
+  for (const q of quiz.qs) {
+    const raw = q.type === "choice" ? (document.querySelector(`input[name="${q.id}"]:checked`) || {}).value : $("#i-" + q.id).value;
+    const f = $("#f-" + q.id);
+    if (!raw || !norm(q, raw)) { missing++; f.innerHTML = `<div class="fb no">Answer this one too.</div>`; continue; }
+    const v = norm(q, raw);
+    const good = hex(await sha(`${SALT}|${q.id}|${v}`)) === q.h;
+    if (good) { ok++; ans[q.id] = v; f.innerHTML = `<div class="fb ok">Correct.</div>`; }
+    else {
+      const o = q.type === "choice" ? q.opts.find(x => x.v === v) : null;
+      f.innerHTML = `<div class="fb no">Not quite. ${esc(o ? o.n : q.nudge)}</div>`;
+    }
+  }
+  if (ok === quiz.qs.length) {
+    S.solved.push(ans); save();
+    await unlock(r, ans);
+    renderEvidence(); renderCase();
+    $("#p-case").scrollIntoView({ behavior: "smooth", block: "start" });
+  } else {
+    if (!missing) { S.wrong++; save(); }
+    $("#res").textContent = `${ok} of ${quiz.qs.length} correct.`;
+  }
+}
+let order = [], idx = 0;
+function openDoc(id) {
+  order = allDocs(); idx = order.findIndex(d => d.id === id); show();
+  $("#rd").classList.add("on"); document.body.style.overflow = "hidden"; $("#rdx").focus();
+}
+function show() {
+  const d = order[idx];
+  $("#rdt").innerHTML = `Exhibit ${d.id} · ${d.title}`;
+  const b = $("#rdb"); b.className = "paper " + d.cls; b.innerHTML = d.html;
+  $("#rd").scrollTop = 0;
+  if (!S.seen.includes(d.id)) { S.seen.push(d.id); save(); renderEvidence(); }
+}
+function closeDoc() { $("#rd").classList.remove("on"); document.body.style.overflow = ""; }
+
+function scene() {
+  let s = 71, rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+  $("#stars").innerHTML = Array.from({ length: 110 }, () => `<circle cx="${(rnd() * 1200).toFixed(0)}" cy="${(rnd() * 330).toFixed(0)}" r="${(0.8 + rnd() * 1.6).toFixed(1)}" opacity="${(0.35 + rnd() * 0.6).toFixed(2)}"/>`).join("");
+  const cols = ["#ff5a5a", "#ffd34a", "#5ad1ff", "#7dff8a"];
+  $("#bulbs").innerHTML = Array.from({ length: 12 }, (_, i) => `<circle cx="${(642 + i * 13).toFixed(0)}" cy="${(212 + Math.sin(i / 1.8) * 4).toFixed(0)}" r="3.5" fill="${cols[i % 4]}"/>`).join("");
+}
+async function start() {
+  scene();
+  if (S.kept && S.kept.length > S.solved.length) { S.solved = S.kept; delete S.kept; }
+  for (let i = 0; i < S.solved.length; i++) {
+    try { await unlock(i, S.solved[i]); } catch (e) { S.kept = S.kept || S.solved; S.solved = S.solved.slice(0, i); save(); break; }
+  }
+  $("#notes").value = S.notes || "";
+  renderEvidence(); renderCase();
+}
+
+document.addEventListener("click", e => {
+  const ex = e.target.closest(".ex"); if (ex) return openDoc(ex.dataset.id);
+  if (e.target.id === "check") return check();
+  if (e.target.id === "hint") { S.hints[cur()] = (S.hints[cur()] || 0) + 1; save(); renderCase(); return; }
+  const tab = e.target.closest(".tabs button");
+  if (tab) {
+    document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b === tab));
+    document.querySelectorAll(".panel").forEach(p => p.classList.toggle("on", p.id === "p-" + tab.dataset.p));
+    return;
+  }
+  if (e.target.id === "rdx" || e.target.id === "rd") return closeDoc();
+  if (e.target.id === "rdn") { idx = (idx + 1) % order.length; return show(); }
+  if (e.target.id === "rdp") { idx = (idx - 1 + order.length) % order.length; return show(); }
+  if (e.target.id === "reset") return $("#confirm").classList.add("on");
+  if (e.target.id === "no") return $("#confirm").classList.remove("on");
+  if (e.target.id === "yes") { S = { solved: [], hints: DATA.meta.envs.map(() => 0), notes: "", seen: [], wrong: 0 }; save(); location.reload(); }
+});
+document.addEventListener("keydown", e => {
+  if (!$("#rd").classList.contains("on")) return;
+  if (e.key === "Escape") closeDoc();
+  if (e.key === "ArrowRight") { idx = (idx + 1) % order.length; show(); }
+  if (e.key === "ArrowLeft") { idx = (idx - 1 + order.length) % order.length; show(); }
+});
+$("#notes").addEventListener("input", e => { S.notes = e.target.value; save(); });
+
+if (hot && hot.ready) hot.ready(start); else start();
+}
+</script>
+<!-- ccf-toolkit -->
+<style>
+.ccf-chip{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;display:none;align-items:center;gap:8px;max-width:calc(100% - 32px);background:#16191c;color:#fff;border:0;border-radius:99px;padding:12px 18px;min-height:48px;font:600 15px "Libre Franklin",system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:pointer}
+.ccf-chip.on{display:flex}.ccf-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:"Courier Prime",monospace;opacity:.85}
+.ccf-sheet{position:fixed;inset:auto 0 0 0;height:min(86vh,760px);z-index:70;background:var(--bg,#f6f7f5);border-radius:14px 14px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.35);display:none;flex-direction:column}
+.ccf-sheet.on{display:flex}
+.ccf-bar{display:flex;align-items:center;justify-content:space-between;padding:8px 12px 6px 18px;border-bottom:1px solid var(--line,#ddd)}
+.ccf-bar b{font:800 18px "Libre Franklin",system-ui,sans-serif}
+.ccf-bar button{min-height:44px;min-width:44px;padding:0 14px;border-radius:8px;border:1.5px solid var(--line,#ccc);background:none;color:inherit;font:600 15px "Libre Franklin",system-ui,sans-serif;cursor:pointer}
+.ccf-sheet iframe{flex:1;border:0;width:100%;background:transparent}
+.ccf-tk{min-height:44px}
+html,body,button,a,input,label,textarea,select,.ex,.opt{touch-action:manipulation}
+.rd .rdin{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+main.wrap{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+@media(max-width:600px){.rdbar b{flex-basis:100%}}
+@media(min-width:900px){main.wrap .case{position:static;max-height:none;overflow:visible}}
+html:not(.ccf-hl) #rdb b:not(.ccf-lab),html:not(.ccf-hl) #rdb strong:not(.ccf-lab){font-weight:inherit}
+.ccf-hlrow{display:flex;align-items:flex-start;gap:12px;margin:18px 2px 0;color:#fff;min-height:44px;font-size:15px;line-height:1.4;cursor:pointer}
+.ccf-hlrow input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:#d9b45a}
+.ccf-hlrow small{display:block;opacity:.75;font-size:13px}
+</style>
+<button class="ccf-chip" id="ccfChip" type="button">Decode <span id="ccfChipT"></span></button>
+<div class="ccf-sheet" id="ccfSheet" role="dialog" aria-modal="true" aria-label="Detective's toolkit"><div class="ccf-bar"><b>Detective's Toolkit</b><button type="button" id="ccfClose">Close</button></div><iframe id="ccfFrame" title="Detective's toolkit" loading="lazy"></iframe></div>
+<script>
+{
+const chip = document.getElementById("ccfChip"), chipT = document.getElementById("ccfChipT"), sheet = document.getElementById("ccfSheet"), frame = document.getElementById("ccfFrame");
+let picked = "", loaded = false, pending = null;
+const send = t => { if (!loaded) { pending = t; return; } frame.contentWindow.postMessage({ type: "ccf-text", text: t }, "*"); };
+frame.addEventListener("load", () => { loaded = true; if (pending !== null) { send(pending); pending = null; } });
+function openKit(text) {
+  try { const sel = window.getSelection(); if (sel) sel.removeAllRanges(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch (e) {}
+  if (!frame.src) frame.src = "../../tools/?embed";
+  sheet.classList.add("on"); chip.classList.remove("on");
+  if (text) send(text);
+}
+document.addEventListener("selectionchange", () => {
+  const s = (window.getSelection() + "").replace(/\s+/g, " ").trim();
+  if (s && s.length <= 300 && !sheet.classList.contains("on")) { picked = s; chipT.textContent = "“" + (s.length > 24 ? s.slice(0, 24) + "…" : s) + "”"; chip.classList.add("on"); }
+  else if (!s) chip.classList.remove("on");
+});
+chip.addEventListener("pointerdown", e => e.preventDefault());
+chip.addEventListener("click", () => openKit(picked));
+document.getElementById("ccfClose").addEventListener("click", () => sheet.classList.remove("on"));
+document.addEventListener("keydown", e => { if (e.key === "Escape" && sheet.classList.contains("on")) { e.stopPropagation(); sheet.classList.remove("on"); } }, true);
+window.addEventListener("message", e => {
+  if (!e.data || e.data.type !== "ccf-note") return;
+  const n = document.getElementById("notes"); if (!n) return;
+  n.value = (n.value ? n.value.replace(/\s*$/, "") + "\n" : "") + e.data.text;
+  n.dispatchEvent(new Event("input"));
+});
+const addBtn = (where, cls) => { const b = document.createElement("button"); b.type = "button"; b.textContent = "Toolkit"; b.className = cls; b.addEventListener("click", () => openKit("")); where && where.appendChild(b); };
+const bar = document.querySelector(".rdbar"); if (bar) { const b = document.createElement("button"); b.type = "button"; b.textContent = "Toolkit"; b.addEventListener("click", () => openKit((window.getSelection() + "").trim())); bar.insertBefore(b, document.getElementById("rdx")); }
+// Highlighted clues: off unless the player turns them on. Labels and headings stay bold either way.
+const HL = "ccf-highlight"; let hl = false; try { hl = localStorage.getItem(HL) === "1"; } catch (e) {}
+document.documentElement.classList.toggle("ccf-hl", hl);
+const paper = document.getElementById("rdb");
+const mark = () => paper.querySelectorAll("b,strong").forEach(b => {
+  const t = b.textContent.trim(), p = b.previousSibling, first = !p || (p.nodeType === 3 && !p.textContent.trim() && !p.previousSibling) || (p.nodeName === "BR");
+  if (b.closest(".lh,.c,.box,.mast,.label,th,h2,h3,h4") || (first && /[:.]$/.test(t))) b.classList.add("ccf-lab");
+});
+if (paper) { new MutationObserver(mark).observe(paper, { childList: true }); mark(); }
+if (paper) {
+  const row = document.createElement("label"); row.className = "ccf-hlrow";
+  row.innerHTML = '<input type="checkbox"><span>Highlight key details<small>Puts the important parts of each exhibit in bold. Applies to every case.</small></span>';
+  const box = row.querySelector("input"); box.checked = hl;
+  box.addEventListener("change", () => { document.documentElement.classList.toggle("ccf-hl", box.checked); try { localStorage.setItem(HL, box.checked ? "1" : "0"); } catch (e) {} });
+  paper.insertAdjacentElement("afterend", row);
+}
+const nrow = document.querySelector("#p-notes .row"); if (nrow) addBtn(nrow, "btn ghost ccf-tk");
+}
+</script>
+</body>
+</html>
