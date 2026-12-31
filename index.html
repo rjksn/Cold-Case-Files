@@ -67,7 +67,7 @@ main{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 60px}
 <body>
 <header class="top">
 <h1>Cold Case Files</h1>
-<p id="intro">Unsolved deaths, three objectives each, plus longer Weekend Challenges. Read the evidence, test the old theories, and work out who did it.</p>
+<p id="intro">Unsolved cases, long and short, plus Weekend Challenges. Read the evidence, test the old theories, and work out who did it.</p>
 <div class="tally" id="tally"></div>
 <p style="margin-top:14px"><a href="tools/" style="color:#f1f3f2;font-weight:600">Open the Detective's Toolkit</a> <span style="color:#c2cac6">: cipher wheel, mirror alphabet, A=1, keyword cipher and an anagram board.</span></p>
 </header>
@@ -116,7 +116,7 @@ const CASES = [
   /*CASES-END*/
 ];
 (() => { const n = CASES.filter(c => !c.wk && !c.xm).length, w = CASES.filter(c => c.wk).length, words = ["Zero","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen","Twenty"];
-  const el = document.getElementById("intro"); if (el) el.textContent = `${words[n] || n} unsolved deaths with three objectives each, plus ${w === 1 ? "a five-round Weekend Challenge" : (words[w] || w).toLowerCase() + " longer Weekend Challenges"}. Read the evidence, test the old theories, and work out who did it.`; })();
+  const el = document.getElementById("intro"); if (el) el.textContent = `${words[n] || n} unsolved cases, long and short, plus ${w === 1 ? "a five-round Weekend Challenge" : (words[w] || w).toLowerCase() + " longer Weekend Challenges"}. Read the evidence, test the old theories, and work out who did it.`; })();
 const read = k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 let sort = "new";
