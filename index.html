@@ -55,6 +55,7 @@ main{max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 60px}
 .f.xm{background:#123524;color:#f3ead2;box-shadow:0 0 0 2px #b3121f inset,0 10px 22px rgba(0,0,0,.18)}
 .f.xm::before{background:#b3121f;color:#fff}
 .f.xm .stamp{background:transparent;color:#ffb3a6;border-color:#ffb3a6}
+.f.xm.ny{background:#0f1a33;box-shadow:0 0 0 2px #c9a227 inset,0 10px 22px rgba(0,0,0,.18)}.f.xm.ny::before{background:#c9a227;color:#0f1a33}.f.xm.ny .stamp{color:#f1d77a;border-color:#f1d77a}.f.xm.ny .xmb{background:#c9a227;color:#0f1a33}
 .xmb{display:inline-block;background:#b3121f;color:#fff;font:800 12px "Libre Franklin",sans-serif;letter-spacing:.08em;text-transform:uppercase;border-radius:4px;padding:3px 8px;margin-bottom:10px}
 .f.wk{background:#1f2a44;color:#f3ead2;box-shadow:0 0 0 2px #c9a24a inset,0 10px 22px rgba(0,0,0,.18)}
 .f.wk::before{background:#c9a24a;color:#1f2a44}
@@ -111,6 +112,7 @@ const CASES = [
   { file: 27, tab: 18, year: 1987, href: "cases/be-kind-rewind/", no: "87-1204-V", title: "Be Kind, Rewind", meta: "Carrick · 1987", blurb: "An insurance broker is killed in his kitchen three days before he changes his life policy. His ex-wife says she spent the evening watching a rented film.", key: "rewind-v1" },
   { file: 28, tab: 19, year: 1983, href: "cases/two-hour-parking/", no: "83-1217-P", title: "Two-Hour Parking", meta: "Larkfield · 1983", blurb: "An antiques dealer is killed in her back room during her dinner hour on the busiest shopping day of the year. She let her killer in herself.", key: "meter-v1" },
   { file: 29, tab: 20, year: 1985, href: "cases/spin-cycle/", no: "85-1208-S", title: "Spin Cycle", meta: "Ostrander · 1985", blurb: "A laundromat owner is killed in his back office at closing time and his coin bag taken. One dryer was still turning when his son found him.", key: "spin-cycle-v1" },
+  { file: 30, xm: 1, sr: "MARLOW BAY", of: 3, sb: "New Year series", cls: "ny", rounds: 4, year: 1975, href: "cases/marlow-bay-1/", no: "75-1231-N", title: "Lights Out", meta: "Marlow Bay Pavilion · New Year\'s Eve 1975 · harder, four rounds", blurb: "The dance hall\'s owner is found dead in his office during the midnight fireworks. A power cut three minutes before put every clock in the building wrong.", key: "auld-lang-syne-1-v1" },
   /*CASES-END*/
 ];
 (() => { const n = CASES.filter(c => !c.wk && !c.xm).length, w = CASES.filter(c => c.wk).length, words = ["Zero","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen","Twenty"];
@@ -136,7 +138,7 @@ function render() {
     const dots = c.pdf ? "" : `<span class="dots">${Array.from({ length: R }, (_, i) => i).map(i => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</span>`;
     let opened = false; try { opened = !!localStorage.getItem("ccf-opened:" + c.href.split("/").filter(Boolean).pop()); } catch (e) {}
     const isNew = !opened && !s;
-    return `<a class="f${c.wk ? " wk" : ""}${c.xm ? " xm" : ""}" href="${esc(c.href)}" data-tab="${c.wk ? "WEEKEND " + String(c.wk).padStart(2, "0") : c.xm ? "HOLLY RIDGE " + c.xm + "/6" : "FILE " + String(c.tab || c.file).padStart(2, "0")}">${n === R ? '<span class="stamp">SOLVED</span>' : ""}${isNew ? '<span class="newb">New</span>' : ""}${c.wk ? '<span class="wkb">Weekend Challenge</span>' : ""}${c.xm ? '<span class="xmb">Christmas series · part ' + c.xm + ' of 6</span>' : ""}<h2>${esc(c.title)}</h2><div class="meta">Case ${esc(c.no)}<br>${esc(c.meta)}</div><p>${esc(c.blurb)}</p><div class="prog">${dots}<span>${esc(status)}</span></div></a>`;
+    return `<a class="f${c.wk ? " wk" : ""}${c.xm ? " xm" + (c.cls ? " " + c.cls : "") : ""}" href="${esc(c.href)}" data-tab="${c.wk ? "WEEKEND " + String(c.wk).padStart(2, "0") : c.xm ? (c.sr || "HOLLY RIDGE") + " " + c.xm + "/" + (c.of || 6) : "FILE " + String(c.tab || c.file).padStart(2, "0")}">${n === R ? '<span class="stamp">SOLVED</span>' : ""}${isNew ? '<span class="newb">New</span>' : ""}${c.wk ? '<span class="wkb">Weekend Challenge</span>' : ""}${c.xm ? '<span class="xmb">' + (c.sb || 'Christmas series') + ' · part ' + c.xm + ' of ' + (c.of || 6) + '</span>' : ""}<h2>${esc(c.title)}</h2><div class="meta">Case ${esc(c.no)}<br>${esc(c.meta)}</div><p>${esc(c.blurb)}</p><div class="prog">${dots}<span>${esc(status)}</span></div></a>`;
   }).join("");
   const web = CASES.filter(c => c.key).length;
   document.getElementById("tally").innerHTML = `<span>${solved} of ${web} solved</span>${started ? `<span>${started} in progress</span>` : ""}`;
